@@ -206,8 +206,9 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Para enviar automaticamente, autorize o OktaPonto uma vez '
-                  'na sua conta Microsoft.',
+                  'Autorize Mail.Send para o OktaPonto enviar o timesheet pela '
+                  'sua conta. O email só é enviado quando você toca em '
+                  '“Enviar para RH”.',
                 ),
                 const SizedBox(height: HfSpace.md),
                 SelectableText(

@@ -26,6 +26,22 @@ existentes. Não há backend. A integração requer que o usuário registre o ap
 Microsoft Entra, habilite fluxo de cliente público e configure a permissão
 delegada `Mail.Send`.
 
+### Configuração do app pessoal
+
+1. No [centro de administração do Microsoft Entra](https://entra.microsoft.com/),
+   crie um registro chamado `OktaPonto`.
+2. Em tipos de conta com suporte, escolha contas em qualquer diretório
+   organizacional. O app usa a autoridade `/organizations`.
+3. Em permissões de API, adicione Microsoft Graph > permissões delegadas >
+   `Mail.Send`.
+4. Em Autenticação > Configurações avançadas, habilite fluxos de cliente
+   público. Não crie segredo de cliente.
+5. Copie o Application (client) ID para Configurações no OktaPonto.
+6. Toque em **Enviar para RH** e autorize o acesso no navegador da Microsoft.
+
+O escopo permite enviar email como a conta conectada. O app não inicia envios
+em segundo plano: cada mensagem depende do toque em **Enviar para RH**.
+
 ## Consequências
 
 - O recurso depende de internet e de uma conta Microsoft com caixa postal e

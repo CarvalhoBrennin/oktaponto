@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/design/hf_semantics.dart';
 import '../../../core/design/hf_tokens.dart';
@@ -110,6 +111,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   }
 
   void _showError(Object error) => _showMessage(friendlyError(error));
+
+  Future<void> _openMicrosoftEntra() async {
+    try {
+      final opened = await launchUrl(
+        Uri.parse('https://entra.microsoft.com/'),
+        mode: LaunchMode.externalApplication,
+      );
+      if (!opened) _showMessage('Não foi possível abrir o Microsoft Entra.');
+    } catch (_) {
+      _showMessage('Não foi possível abrir o Microsoft Entra.');
+    }
+  }
 
   Future<void> _saveProfile() async {
     if (_saving) return;
@@ -451,13 +464,23 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ),
               const SizedBox(height: HfSpace.sm),
               Text(
-                'No Microsoft Entra, registre um app para contas '
-                'organizacionais. Em Permissões de API, adicione Microsoft '
-                'Graph > Mail.Send (Delegada); em Autenticação > Configurações '
-                'avançadas, habilite fluxos de cliente público. Cole aqui o '
-                'Application (client) ID. O primeiro envio pedirá sua '
-                'autorização Microsoft.',
+                'Para ativar: registre um app chamado OktaPonto e escolha '
+                '“Contas em qualquer diretório organizacional”. Em Permissões '
+                'de API, adicione Microsoft Graph > Permissões delegadas > '
+                'Mail.Send. Em Autenticação > Configurações avançadas, permita '
+                'fluxos de cliente público. Copie o ID do aplicativo (cliente) '
+                'e cole acima. Não crie um segredo. A Microsoft pedirá sua '
+                'autorização no primeiro envio.',
                 style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: HfSpace.sm),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: OutlinedButton.icon(
+                  onPressed: _saving ? null : _openMicrosoftEntra,
+                  icon: const Icon(Icons.open_in_new_rounded),
+                  label: const Text('Abrir Microsoft Entra'),
+                ),
               ),
               const SizedBox(height: HfSpace.sm),
               Row(
