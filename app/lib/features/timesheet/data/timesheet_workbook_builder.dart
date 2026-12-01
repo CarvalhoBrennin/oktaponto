@@ -225,9 +225,7 @@ final class TimesheetWorkbookBuilder {
       );
     }
 
-    final daysByDate = {
-      for (final day in month.days) _dateKey(day.date): day,
-    };
+    final daysByDate = {for (final day in month.days) _dateKey(day.date): day};
     final daysInMonth = DateTime(month.year, month.month + 1, 0).day;
     var excelRow = 7;
     var total = 0;
@@ -274,11 +272,7 @@ final class TimesheetWorkbookBuilder {
 
       sheet.updateCell(
         CellIndex.indexByString('A$excelRow'),
-        DateCellValue(
-          year: date.year,
-          month: date.month,
-          day: date.day,
-        ),
+        DateCellValue(year: date.year, month: date.month, day: date.day),
         cellStyle: _style(
           fg: rowFg,
           bg: bg,
@@ -314,8 +308,7 @@ final class TimesheetWorkbookBuilder {
         _text(sheet, 'E$excelRow', profile.jobTitle, base);
         _text(sheet, 'F$excelRow', profile.workMode, centered);
       } else {
-        sheet.cell(CellIndex.indexByString('C$excelRow')).cellStyle =
-            timeStyle;
+        sheet.cell(CellIndex.indexByString('C$excelRow')).cellStyle = timeStyle;
         sheet.cell(CellIndex.indexByString('D$excelRow')).cellStyle = base;
         sheet.cell(CellIndex.indexByString('E$excelRow')).cellStyle = base;
         sheet.cell(CellIndex.indexByString('F$excelRow')).cellStyle = centered;

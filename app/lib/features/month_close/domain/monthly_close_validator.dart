@@ -99,9 +99,7 @@ final class DefaultMonthlyCloseValidator implements MonthlyCloseValidator {
 
     final included = month.days
         .where(
-          (day) =>
-              day.includeInTimesheet &&
-              !_isUnworkedNationalHoliday(day),
+          (day) => day.includeInTimesheet && !_isUnworkedNationalHoliday(day),
         )
         .toList();
     if (included.isEmpty) {
