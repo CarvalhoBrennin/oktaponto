@@ -14,3 +14,4 @@
 | Jornada overnight | não especificado | tratada como inválida/pendente para revisão |
 | Política de segundos | não especificado | timestamps exatos são armazenados; cálculo/export convertem diferenças inteiras para minutos por truncamento |
 | Signing Android/iOS | não especificado | não configurado |
+| Dias do calendário no timesheet XLSX | ADR-0001 aceita | uma linha por dia do mês; folgas e feriados ficam sem horas e recebem rótulo discreto |

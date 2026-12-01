@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime, date
+from datetime import datetime, date, timedelta
 from pathlib import Path
 from typing import Iterable
 
@@ -41,6 +41,8 @@ C_VERDE = "1E7145"
 C_VERMELHO = "C00000"
 C_AZUL_TEXTO = "1F3864"
 C_BORDA = "C8D8EC"
+C_CALENDARIO_BG = "F2F5F9"
+C_CALENDARIO_FG = "64748B"
 C_BRANCO_TXT = "FFFFFF"
 FONTE = "Segoe UI"
 
@@ -95,6 +97,39 @@ def _is_friday_or_weekend(d: date) -> bool:
     return d.weekday() >= 4
 
 
+def _easter_sunday(year: int) -> date:
+    a = year % 19
+    b, c = divmod(year, 100)
+    d, e = divmod(b, 4)
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = divmod(c, 4)
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    month = (h + l - 7 * m + 114) // 31
+    day = (h + l - 7 * m + 114) % 31 + 1
+    return date(year, month, day)
+
+
+def _national_holiday_name(day: date) -> str | None:
+    easter = _easter_sunday(day.year)
+    holidays = {
+        date(day.year, 1, 1): "Confraternização Universal",
+        easter - timedelta(days=2): "Sexta-feira Santa",
+        date(day.year, 4, 21): "Tiradentes",
+        date(day.year, 5, 1): "Dia do Trabalho",
+        date(day.year, 9, 7): "Independência do Brasil",
+        date(day.year, 10, 12): "Nossa Senhora Aparecida",
+        date(day.year, 11, 2): "Finados",
+        date(day.year, 11, 15): "Proclamação da República",
+        date(day.year, 12, 25): "Natal",
+    }
+    if day.year >= 2024:
+        holidays[date(day.year, 11, 20)] = "Consciência Negra"
+    return holidays.get(day)
+
+
 def _time_float_from_minutes(minutes: int) -> float:
     return float(minutes * 60) / 86400.0
 
@@ -112,7 +147,18 @@ def _validate_checked_integrity(items: list[TimesheetRecord]) -> None:
         formatted = ", ".join(item.strftime("%d/%m/%Y") for item in sorted(set(over_24h)))
         raise ValueError(f"Há registros acima de 24:00 e eles não podem ser exportados: {formatted}.")
 
-    invalid_included = sorted({record.data for record in items if record.include and not record.eligible_for_excel()})
+    invalid_included = sorted({
+        record.data
+        for record in items
+        if record.include
+        and not record.eligible_for_excel()
+        and not (
+            _national_holiday_name(record.data)
+            and type(record.worked_minutes) is int
+            and record.worked_minutes == 0
+            and record.status in {"ok", "editado"}
+        )
+    })
     if invalid_included:
         formatted = ", ".join(item.strftime("%d/%m/%Y") for item in invalid_included)
         raise ValueError(
@@ -146,11 +192,22 @@ def _validate_records(records: Iterable[TimesheetRecord]) -> list[TimesheetRecor
 
 def generate_timesheet_xlsx(records: Iterable[TimesheetRecord], output_path: str | Path | None = None,
                             profile: ProfileConfig | None = None) -> TimesheetGenerationResult:
-    selected = _validate_records(records)
+    items = list(records)
+    selected = _validate_records(items)
     profile = profile or ProfileConfig()
     first_date = selected[0].data
     period_start, period_end = month_bounds(first_date)
     mes_ano = mes_ano_pt(first_date)
+    month_records = [record for record in items if period_start <= record.data <= period_end]
+    record_by_date: dict[date, TimesheetRecord] = {}
+    duplicate_dates: set[date] = set()
+    for record in month_records:
+        if record.data in record_by_date:
+            duplicate_dates.add(record.data)
+        record_by_date[record.data] = record
+    if duplicate_dates:
+        formatted = ", ".join(item.strftime("%d/%m/%Y") for item in sorted(duplicate_dates))
+        raise ValueError(f"Há datas duplicadas entre os registros do mês: {formatted}.")
     if output_path is None:
         output_path = Path.cwd() / default_filename_for_month(first_date)
     else:
@@ -214,17 +271,26 @@ def generate_timesheet_xlsx(records: Iterable[TimesheetRecord], output_path: str
         cell.border = _border(color="1A5C9E")
 
     first_data_row = 7
-    for i, record in enumerate(selected):
+    days_in_month = (period_end - period_start).days + 1
+    for i in range(days_in_month):
+        day = period_start + timedelta(days=i)
+        record = record_by_date.get(day)
+        worked = record is not None and record.eligible_for_excel()
+        folga = record is not None and not record.include
+        holiday_name = _national_holiday_name(day)
+        marked_non_work_day = not worked and (folga or holiday_name is not None)
         row = first_data_row + i
         ws.row_dimensions[row].height = 18
-        if _is_friday_or_weekend(record.data):
+        if marked_non_work_day:
+            bg = C_CALENDARIO_BG
+        elif _is_friday_or_weekend(day):
             bg = C_SEXTA
         elif i % 2 == 0:
             bg = C_INFO_BG
         else:
             bg = C_BRANCO
 
-        minutes = record.worked_minutes or 0
+        minutes = (record.worked_minutes or 0) if worked and record else 0
         if minutes > 480:
             hours_color = C_VERDE
         elif minutes < 480:
@@ -232,19 +298,29 @@ def generate_timesheet_xlsx(records: Iterable[TimesheetRecord], output_path: str
         else:
             hours_color = C_AZUL_TEXTO
 
-        time_float = _time_float_from_minutes(minutes)
+        row_fg = C_CALENDARIO_FG if marked_non_work_day else C_AZUL_TEXTO
+        _cell(ws, row, 1, datetime(day.year, day.month, day.day),
+              bg=bg, fg=row_fg, size=10, fmt="DD/MM/YYYY", halign="center")
+        _cell(ws, row, 2, dia_semana_pt(day), bg=bg, fg=row_fg, size=10)
+        _cell(ws, row, 3, _time_float_from_minutes(minutes) if worked else None,
+              bg=bg, fg=hours_color, bold=True, size=10, fmt="[h]:mm", halign="center")
+        _cell(ws, row, 4, profile.colaborador if worked else None, bg=bg, fg=row_fg, size=10)
+        _cell(ws, row, 5, profile.cargo if worked else None, bg=bg, fg=row_fg, size=10)
+        _cell(ws, row, 6, profile.modalidade if worked else None, bg=bg, fg=row_fg, size=10, halign="center")
+        day_activity = ((record.atividade or "").strip() if record else "") or (profile.atividade_padrao or "").strip()
+        if folga:
+            activity = "(Folga)" if holiday_name is None else f"(Folga) · (Feriado) {holiday_name}"
+        elif holiday_name is not None:
+            activity = f"(Feriado) {holiday_name}"
+            if worked and day_activity:
+                activity += f" · {day_activity}"
+        else:
+            activity = day_activity if worked else ""
+        _cell(ws, row, 7, activity or None, bg=bg,
+              fg=C_CALENDARIO_FG if marked_non_work_day else "000000",
+              size=11, italic=marked_non_work_day)
 
-        _cell(ws, row, 1, datetime(record.data.year, record.data.month, record.data.day),
-              bg=bg, fg=C_AZUL_TEXTO, size=10, fmt="DD/MM/YYYY", halign="center")
-        _cell(ws, row, 2, dia_semana_pt(record.data), bg=bg, fg=C_AZUL_TEXTO, size=10)
-        _cell(ws, row, 3, time_float, bg=bg, fg=hours_color, bold=True, size=10, fmt="[h]:mm", halign="center")
-        _cell(ws, row, 4, profile.colaborador, bg=bg, fg=C_AZUL_TEXTO, size=10)
-        _cell(ws, row, 5, profile.cargo, bg=bg, fg=C_AZUL_TEXTO, size=10)
-        _cell(ws, row, 6, profile.modalidade, bg=bg, fg=C_AZUL_TEXTO, size=10, halign="center")
-        activity = (record.atividade or "").strip() or (profile.atividade_padrao or "").strip()
-        _cell(ws, row, 7, activity or None, bg=bg)
-
-    last_data_row = first_data_row + len(selected) - 1
+    last_data_row = first_data_row + days_in_month - 1
     separator_row = last_data_row + 1
     total_row = last_data_row + 2
 
@@ -278,7 +354,7 @@ def generate_timesheet_xlsx(records: Iterable[TimesheetRecord], output_path: str
     legend_row = total_row + 2
     ws.row_dimensions[legend_row].height = 14
     ws.merge_cells(f"A{legend_row}:G{legend_row}")
-    legend_cell = ws.cell(legend_row, 1, "🟢 > 8h  |  🔴 < 8h  |  🔵 = 8h  |  🟡 Sexta / fim de semana")
+    legend_cell = ws.cell(legend_row, 1, "🟢 > 8h  |  🔴 < 8h  |  🔵 = 8h  |  🟡 Sexta / fim de semana  |  cinza-azulado: folga / feriado")
     legend_cell.font = _font("888888", size=8, italic=True)
     legend_cell.alignment = _align("left", "center")
 
@@ -312,6 +388,13 @@ def generate_timesheet_batch(
     grouped = group_records_by_month(items)
     if not grouped:
         raise ValueError("Nenhum registro trabalhado foi selecionado para gerar o timesheet.")
+    selected_months = set(grouped)
+    for record in items:
+        month_key = (record.data.year, record.data.month)
+        if not record.include and month_key in selected_months:
+            grouped[month_key].append(record)
+    for month_records in grouped.values():
+        month_records.sort(key=lambda item: item.data)
 
     output_dir = Path(output_dir).expanduser()
     output_dir.mkdir(parents=True, exist_ok=True)

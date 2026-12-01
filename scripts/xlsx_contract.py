@@ -92,7 +92,10 @@ def contract(path: Path) -> dict[str, Any]:
                             "coordinate": c.coordinate,
                             "value": cell_value(c.value),
                             "data_type": c.data_type,
-                            "number_format": c.number_format,
+                            # A numeric format has no effect when the cell is
+                            # empty, and writers serialize blank styled cells
+                            # differently. Keep value-bearing cells exact.
+                            "number_format": "General" if is_blank else c.number_format,
                             "font": None
                             if is_blank
                             else {

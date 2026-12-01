@@ -1,5 +1,6 @@
 import 'package:excel_plus/excel_plus.dart';
 
+import '../../../core/time/national_holidays.dart';
 import '../../../core/time/time_utils.dart';
 import '../../month_close/domain/monthly_close_validator.dart';
 import '../../punch/domain/models.dart';
@@ -35,6 +36,8 @@ final class TimesheetWorkbookBuilder {
 
   static ExcelColor _c(String hex) => ExcelColor.fromHexString('#$hex');
   static const _font = 'Segoe UI';
+  static const _calendarRowBg = 'F2F5F9';
+  static const _calendarRowFg = '64748B';
   static final _thin = Border(
     borderStyle: BorderStyle.Thin,
     borderColorHex: _c('C8D8EC'),
@@ -222,20 +225,35 @@ final class TimesheetWorkbookBuilder {
       );
     }
 
+    final daysByDate = {
+      for (final day in month.days) _dateKey(day.date): day,
+    };
+    final daysInMonth = DateTime(month.year, month.month + 1, 0).day;
     var excelRow = 7;
     var total = 0;
-    for (var dayIndex = 0; dayIndex < included.length; dayIndex++) {
-      final day = included[dayIndex];
+    for (var dayIndex = 0; dayIndex < daysInMonth; dayIndex++) {
+      final date = DateTime(month.year, month.month, dayIndex + 1);
+      final day = daysByDate[_dateKey(date)];
+      final workedDay = day?.isEligibleForTimesheet ?? false;
+      final holiday = nationalHolidayOn(date);
+      final isFolga = day != null && !day.includeInTimesheet;
+      final hasCalendarLabel = !workedDay && (isFolga || holiday != null);
       sheet.setRowHeight(excelRow - 1, 18);
-      final special = day.date.weekday >= DateTime.friday;
-      final bg = special ? 'FFF2CC' : (dayIndex.isEven ? 'EEF4FB' : 'FFFFFF');
-      final timeColor = day.workedMinutes < 480
+      final special = date.weekday >= DateTime.friday;
+      final bg = hasCalendarLabel
+          ? _calendarRowBg
+          : special
+          ? 'FFF2CC'
+          : (dayIndex.isEven ? 'EEF4FB' : 'FFFFFF');
+      final rowFg = hasCalendarLabel ? _calendarRowFg : '1F3864';
+      final minutes = workedDay ? day!.workedMinutes : 0;
+      final timeColor = minutes < 480
           ? 'C00000'
-          : day.workedMinutes > 480
+          : minutes > 480
           ? '1E7145'
           : '1F3864';
       final base = _style(
-        fg: '1F3864',
+        fg: rowFg,
         bg: bg,
         size: 10,
         left: _thin,
@@ -244,7 +262,7 @@ final class TimesheetWorkbookBuilder {
         bottom: _thin,
       );
       final centered = _style(
-        fg: '1F3864',
+        fg: rowFg,
         bg: bg,
         size: 10,
         horizontal: HorizontalAlign.Center,
@@ -257,12 +275,12 @@ final class TimesheetWorkbookBuilder {
       sheet.updateCell(
         CellIndex.indexByString('A$excelRow'),
         DateCellValue(
-          year: day.date.year,
-          month: day.date.month,
-          day: day.date.day,
+          year: date.year,
+          month: date.month,
+          day: date.day,
         ),
         cellStyle: _style(
-          fg: '1F3864',
+          fg: rowFg,
           bg: bg,
           size: 10,
           horizontal: HorizontalAlign.Center,
@@ -273,34 +291,55 @@ final class TimesheetWorkbookBuilder {
           numberFormat: NumFormat.custom(formatCode: 'DD/MM/YYYY'),
         ),
       );
-      _text(sheet, 'B$excelRow', weekdayPt(day.date), base);
-      sheet.updateCell(
-        CellIndex.indexByString('C$excelRow'),
-        DoubleCellValue(day.workedMinutes / 1440.0),
-        cellStyle: _style(
-          fg: timeColor,
-          bg: bg,
-          size: 10,
-          bold: true,
-          horizontal: HorizontalAlign.Center,
-          left: _thin,
-          right: _thin,
-          top: _thin,
-          bottom: _thin,
-          numberFormat: const CustomNumericNumFormat(formatCode: '[h]:mm'),
-        ),
+      _text(sheet, 'B$excelRow', weekdayPt(date), base);
+      final timeStyle = _style(
+        fg: timeColor,
+        bg: bg,
+        size: 10,
+        bold: true,
+        horizontal: HorizontalAlign.Center,
+        left: _thin,
+        right: _thin,
+        top: _thin,
+        bottom: _thin,
+        numberFormat: const CustomNumericNumFormat(formatCode: '[h]:mm'),
       );
-      _text(sheet, 'D$excelRow', profile.employeeName, base);
-      _text(sheet, 'E$excelRow', profile.jobTitle, base);
-      _text(sheet, 'F$excelRow', profile.workMode, centered);
+      if (workedDay) {
+        sheet.updateCell(
+          CellIndex.indexByString('C$excelRow'),
+          DoubleCellValue(minutes / 1440.0),
+          cellStyle: timeStyle,
+        );
+        _text(sheet, 'D$excelRow', profile.employeeName, base);
+        _text(sheet, 'E$excelRow', profile.jobTitle, base);
+        _text(sheet, 'F$excelRow', profile.workMode, centered);
+      } else {
+        sheet.cell(CellIndex.indexByString('C$excelRow')).cellStyle =
+            timeStyle;
+        sheet.cell(CellIndex.indexByString('D$excelRow')).cellStyle = base;
+        sheet.cell(CellIndex.indexByString('E$excelRow')).cellStyle = base;
+        sheet.cell(CellIndex.indexByString('F$excelRow')).cellStyle = centered;
+      }
 
-      final activity = (day.activity?.trim().isNotEmpty ?? false)
-          ? day.activity!.trim()
+      final dayActivity = (day?.activity?.trim().isNotEmpty ?? false)
+          ? day!.activity!.trim()
           : profile.defaultActivity.trim();
+      final activity = isFolga
+          ? holiday == null
+                ? '(Folga)'
+                : '(Folga) · (Feriado) ${holiday.name}'
+          : holiday != null
+          ? workedDay && dayActivity.isNotEmpty
+                ? '(Feriado) ${holiday.name} · $dayActivity'
+                : '(Feriado) ${holiday.name}'
+          : workedDay
+          ? dayActivity
+          : '';
       final activityStyle = _style(
-        fg: '000000',
+        fg: hasCalendarLabel ? _calendarRowFg : '000000',
         bg: bg,
         size: 11,
+        italic: hasCalendarLabel,
         left: _thin,
         right: _thin,
         top: _thin,
@@ -312,7 +351,9 @@ final class TimesheetWorkbookBuilder {
       } else {
         _text(sheet, 'G$excelRow', activity, activityStyle);
       }
-      total += day.workedMinutes;
+      if (workedDay) {
+        total += minutes;
+      }
       excelRow++;
     }
 
@@ -396,7 +437,7 @@ final class TimesheetWorkbookBuilder {
     _text(
       sheet,
       'A$excelRow',
-      '🟢 > 8h  |  🔴 < 8h  |  🔵 = 8h  |  🟡 Sexta / fim de semana',
+      '🟢 > 8h  |  🔴 < 8h  |  🔵 = 8h  |  🟡 Sexta / fim de semana  |  cinza-azulado: folga / feriado',
       CellStyle(
         fontFamily: _font,
         fontSize: 8,
@@ -420,4 +461,9 @@ final class TimesheetWorkbookBuilder {
       monthYear: '${monthsPtUpper[month.month]} ${month.year}',
     );
   }
+
+  String _dateKey(DateTime date) =>
+      '${date.year.toString().padLeft(4, '0')}-'
+      '${date.month.toString().padLeft(2, '0')}-'
+      '${date.day.toString().padLeft(2, '0')}';
 }

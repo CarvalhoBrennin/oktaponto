@@ -1,3 +1,4 @@
+import '../../../core/time/national_holidays.dart';
 import '../../punch/domain/models.dart';
 import '../../punch/domain/work_hours_calculator.dart';
 
@@ -41,6 +42,11 @@ final class DefaultMonthlyCloseValidator implements MonthlyCloseValidator {
         continue;
       }
       if (!day.includeInTimesheet) continue;
+      if (_isUnworkedNationalHoliday(day)) {
+        // A national holiday without punches is a calendar row, not a missing
+        // workday that should block monthly export.
+        continue;
+      }
 
       // Re-derive the day from punches at the export boundary. This prevents a
       // manually-constructed or stale WorkDaySummary from being trusted as an
@@ -91,7 +97,13 @@ final class DefaultMonthlyCloseValidator implements MonthlyCloseValidator {
       issues.addAll(day.issues.where((issue) => issue.blocking));
     }
 
-    final included = month.days.where((day) => day.includeInTimesheet).toList();
+    final included = month.days
+        .where(
+          (day) =>
+              day.includeInTimesheet &&
+              !_isUnworkedNationalHoliday(day),
+        )
+        .toList();
     if (included.isEmpty) {
       issues.add(
         const ValidationIssue(
@@ -103,4 +115,11 @@ final class DefaultMonthlyCloseValidator implements MonthlyCloseValidator {
 
     return MonthValidationResult(List.unmodifiable(issues));
   }
+
+  bool _isUnworkedNationalHoliday(WorkDaySummary day) =>
+      day.status == WorkDayStatus.empty &&
+      day.punches.isEmpty &&
+      day.workedMinutes == 0 &&
+      !day.hasBlockingIssues &&
+      nationalHolidayOn(day.date) != null;
 }

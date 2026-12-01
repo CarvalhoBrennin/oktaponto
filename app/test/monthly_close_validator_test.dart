@@ -104,4 +104,36 @@ void main() {
       expect(result.isValid, isTrue);
     },
   );
+
+  test('an empty national holiday is informational, not a missing workday', () {
+    final holiday = WorkDaySummary(
+      date: DateTime(2026, 9, 7),
+      punches: const [],
+      status: WorkDayStatus.empty,
+      workedMinutes: 0,
+      includeInTimesheet: true,
+      activity: null,
+      issues: const [],
+    );
+    final result = validator.validate(
+      MonthSummary(year: 2026, month: 9, days: [completeDay(), holiday]),
+    );
+    expect(result.isValid, isTrue);
+  });
+
+  test('an unresolved national holiday still blocks export', () {
+    final holiday = WorkDaySummary(
+      date: DateTime(2026, 9, 7),
+      punches: const [],
+      status: WorkDayStatus.open,
+      workedMinutes: 0,
+      includeInTimesheet: true,
+      activity: null,
+      issues: const [ValidationIssue('open', 'Dia pendente')],
+    );
+    final result = validator.validate(
+      MonthSummary(year: 2026, month: 9, days: [completeDay(), holiday]),
+    );
+    expect(result.isValid, isFalse);
+  });
 }

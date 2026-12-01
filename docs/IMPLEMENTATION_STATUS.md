@@ -54,7 +54,7 @@ O `app/tool/release_gate.sh` falha explicitamente se lockfile, goldens ou device
 
 ## Alterações de 2026-12-01
 
-- **Folga explícita:** o editor de dia agora tem o interruptor "Marcar como folga" e o Fechamento tem um atalho por dia na lista "Dias úteis sem batidas". Folga continua persistida como `include_in_timesheet = 0` — o mesmo mecanismo que o preenchimento automático e o exportador já respeitavam — e passa a aparecer como "Folga" no histórico e no fechamento. Nenhuma nova coluna foi criada e o contrato XLSX permanece intacto.
+- **Folga explícita:** o editor de dia agora tem o interruptor "Marcar como folga" e o Fechamento tem um atalho por dia na lista "Dias úteis sem batidas". Folga continua persistida como `include_in_timesheet = 0`, é ignorada pelo preenchimento automático e aparece como "Folga" no histórico, no fechamento e em sua linha do timesheet XLSX. O contrato XLSX foi atualizado pela ADR-0001.
 - **Lembrete da última sexta:** dois avisos por mês (quinta e sexta, às 09:00), agendados como ocorrências pontuais para os próximos três meses e recalculados a cada abertura/retorno do app. Não depende da jornada configurada.
 - **Ícone Android:** nova arte regenerável por `python app/tool/generate_icons.py`. O launcher/adaptive usam fundo azul-marinho com marca laranja; o ícone pequeno das notificações virou uma silhueta branca transparente instalada pelo bootstrap (`ic_stat_oktaponto`) para não aparecer como quadrado branco.
 

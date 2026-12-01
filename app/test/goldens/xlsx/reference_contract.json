@@ -60,12 +60,141 @@
           "coordinate": "A10",
           "data_type": "d",
           "fill": {
-            "fg": "FFFFFF",
+            "fg": "FFF2CC",
             "type": "solid"
           },
           "font": {
             "bold": false,
             "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-04T00:00:00"
+          }
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A11",
+          "data_type": "d",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-05T00:00:00"
+          }
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A12",
+          "data_type": "d",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-06T00:00:00"
+          }
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A13",
+          "data_type": "d",
+          "fill": {
+            "fg": "F2F5F9",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "64748B",
             "italic": false,
             "name": "Segoe UI",
             "size": 10.0
@@ -84,65 +213,255 @@
           },
           "border": {
             "bottom": {
-              "color": "1A5C9E",
+              "color": "C8D8EC",
               "style": "thin"
             },
             "left": {
-              "color": "1A5C9E",
+              "color": "C8D8EC",
               "style": "thin"
             },
             "right": {
-              "color": "1A5C9E",
+              "color": "C8D8EC",
               "style": "thin"
             },
             "top": {
-              "color": "1A5C9E",
+              "color": "C8D8EC",
               "style": "thin"
             }
           },
-          "coordinate": "A12",
-          "data_type": "s",
+          "coordinate": "A14",
+          "data_type": "d",
           "fill": {
-            "fg": "1F3864",
+            "fg": "FFFFFF",
             "type": "solid"
           },
           "font": {
-            "bold": true,
-            "color": "FFFFFF",
+            "bold": false,
+            "color": "1F3864",
             "italic": false,
             "name": "Segoe UI",
-            "size": 11.0
+            "size": 10.0
           },
-          "number_format": "General",
-          "value": "TOTAL DE HORAS"
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-08T00:00:00"
+          }
         },
         {
           "alignment": {
-            "horizontal": "left",
+            "horizontal": "center",
             "vertical": "center",
             "wrap_text": false
           },
           "border": {
-            "bottom": null,
-            "left": null,
-            "right": null,
-            "top": null
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
           },
-          "coordinate": "A14",
-          "data_type": "s",
+          "coordinate": "A15",
+          "data_type": "d",
           "fill": {
-            "fg": null,
-            "type": null
+            "fg": "F2F5F9",
+            "type": "solid"
           },
           "font": {
             "bold": false,
-            "color": "888888",
-            "italic": true,
+            "color": "64748B",
+            "italic": false,
             "name": "Segoe UI",
-            "size": 8.0
+            "size": 10.0
           },
-          "number_format": "General",
-          "value": "🟢 > 8h  |  🔴 < 8h  |  🔵 = 8h  |  🟡 Sexta / fim de semana"
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-09T00:00:00"
+          }
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A16",
+          "data_type": "d",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-10T00:00:00"
+          }
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A17",
+          "data_type": "d",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-11T00:00:00"
+          }
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A18",
+          "data_type": "d",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-12T00:00:00"
+          }
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A19",
+          "data_type": "d",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-13T00:00:00"
+          }
         },
         {
           "alignment": {
@@ -177,6 +496,436 @@
         },
         {
           "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A20",
+          "data_type": "d",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-14T00:00:00"
+          }
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A21",
+          "data_type": "d",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-15T00:00:00"
+          }
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A22",
+          "data_type": "d",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-16T00:00:00"
+          }
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A23",
+          "data_type": "d",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-17T00:00:00"
+          }
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A24",
+          "data_type": "d",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-18T00:00:00"
+          }
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A25",
+          "data_type": "d",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-19T00:00:00"
+          }
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A26",
+          "data_type": "d",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-20T00:00:00"
+          }
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A27",
+          "data_type": "d",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-21T00:00:00"
+          }
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A28",
+          "data_type": "d",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-22T00:00:00"
+          }
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A29",
+          "data_type": "d",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-23T00:00:00"
+          }
+        },
+        {
+          "alignment": {
             "horizontal": "left",
             "vertical": "center",
             "wrap_text": false
@@ -208,6 +957,347 @@
         },
         {
           "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A30",
+          "data_type": "d",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-24T00:00:00"
+          }
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A31",
+          "data_type": "d",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-25T00:00:00"
+          }
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A32",
+          "data_type": "d",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-26T00:00:00"
+          }
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A33",
+          "data_type": "d",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-27T00:00:00"
+          }
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A34",
+          "data_type": "d",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-28T00:00:00"
+          }
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A35",
+          "data_type": "d",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-29T00:00:00"
+          }
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A36",
+          "data_type": "d",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "DD/MM/YYYY",
+          "value": {
+            "kind": "datetime",
+            "value": "2026-09-30T00:00:00"
+          }
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "1A5C9E",
+              "style": "thin"
+            },
+            "left": {
+              "color": "1A5C9E",
+              "style": "thin"
+            },
+            "right": {
+              "color": "1A5C9E",
+              "style": "thin"
+            },
+            "top": {
+              "color": "1A5C9E",
+              "style": "thin"
+            }
+          },
+          "coordinate": "A38",
+          "data_type": "s",
+          "fill": {
+            "fg": "1F3864",
+            "type": "solid"
+          },
+          "font": {
+            "bold": true,
+            "color": "FFFFFF",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 11.0
+          },
+          "number_format": "General",
+          "value": "TOTAL DE HORAS"
+        },
+        {
+          "alignment": {
             "horizontal": "left",
             "vertical": "center",
             "wrap_text": false
@@ -236,6 +1326,34 @@
           },
           "number_format": "General",
           "value": "PERÍODO"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": null,
+            "left": null,
+            "right": null,
+            "top": null
+          },
+          "coordinate": "A40",
+          "data_type": "s",
+          "fill": {
+            "fg": null,
+            "type": null
+          },
+          "font": {
+            "bold": false,
+            "color": "888888",
+            "italic": true,
+            "name": "Segoe UI",
+            "size": 8.0
+          },
+          "number_format": "General",
+          "value": "🟢 > 8h  |  🔴 < 8h  |  🔵 = 8h  |  🟡 Sexta / fim de semana  |  cinza-azulado: folga / feriado"
         },
         {
           "alignment": {
@@ -347,7 +1465,7 @@
           "coordinate": "A8",
           "data_type": "d",
           "fill": {
-            "fg": "FFF2CC",
+            "fg": "FFFFFF",
             "type": "solid"
           },
           "font": {
@@ -360,7 +1478,7 @@
           "number_format": "DD/MM/YYYY",
           "value": {
             "kind": "datetime",
-            "value": "2026-09-04T00:00:00"
+            "value": "2026-09-02T00:00:00"
           }
         },
         {
@@ -390,7 +1508,7 @@
           "coordinate": "A9",
           "data_type": "d",
           "fill": {
-            "fg": "FFF2CC",
+            "fg": "EEF4FB",
             "type": "solid"
           },
           "font": {
@@ -403,7 +1521,7 @@
           "number_format": "DD/MM/YYYY",
           "value": {
             "kind": "datetime",
-            "value": "2026-09-06T00:00:00"
+            "value": "2026-09-03T00:00:00"
           }
         },
         {
@@ -433,6 +1551,406 @@
           "coordinate": "B10",
           "data_type": "s",
           "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Sexta-feira"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B11",
+          "data_type": "s",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Sábado"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B12",
+          "data_type": "s",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Domingo"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B13",
+          "data_type": "s",
+          "fill": {
+            "fg": "F2F5F9",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "64748B",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Segunda-feira"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B14",
+          "data_type": "s",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Terça-feira"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B15",
+          "data_type": "s",
+          "fill": {
+            "fg": "F2F5F9",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "64748B",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Quarta-feira"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B16",
+          "data_type": "s",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Quinta-feira"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B17",
+          "data_type": "s",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Sexta-feira"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B18",
+          "data_type": "s",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Sábado"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B19",
+          "data_type": "s",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Domingo"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B20",
+          "data_type": "s",
+          "fill": {
             "fg": "FFFFFF",
             "type": "solid"
           },
@@ -445,6 +1963,646 @@
           },
           "number_format": "General",
           "value": "Segunda-feira"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B21",
+          "data_type": "s",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Terça-feira"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B22",
+          "data_type": "s",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Quarta-feira"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B23",
+          "data_type": "s",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Quinta-feira"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B24",
+          "data_type": "s",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Sexta-feira"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B25",
+          "data_type": "s",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Sábado"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B26",
+          "data_type": "s",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Domingo"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B27",
+          "data_type": "s",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Segunda-feira"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B28",
+          "data_type": "s",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Terça-feira"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B29",
+          "data_type": "s",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Quarta-feira"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B30",
+          "data_type": "s",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Quinta-feira"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B31",
+          "data_type": "s",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Sexta-feira"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B32",
+          "data_type": "s",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Sábado"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B33",
+          "data_type": "s",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Domingo"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B34",
+          "data_type": "s",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Segunda-feira"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B35",
+          "data_type": "s",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Terça-feira"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "B36",
+          "data_type": "s",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Quarta-feira"
         },
         {
           "alignment": {
@@ -553,7 +2711,7 @@
           "coordinate": "B8",
           "data_type": "s",
           "fill": {
-            "fg": "FFF2CC",
+            "fg": "FFFFFF",
             "type": "solid"
           },
           "font": {
@@ -564,7 +2722,7 @@
             "size": 10.0
           },
           "number_format": "General",
-          "value": "Sexta-feira"
+          "value": "Quarta-feira"
         },
         {
           "alignment": {
@@ -593,7 +2751,7 @@
           "coordinate": "B9",
           "data_type": "s",
           "fill": {
-            "fg": "FFF2CC",
+            "fg": "EEF4FB",
             "type": "solid"
           },
           "font": {
@@ -604,7 +2762,7 @@
             "size": 10.0
           },
           "number_format": "General",
-          "value": "Domingo"
+          "value": "Quinta-feira"
         },
         {
           "alignment": {
@@ -633,6 +2791,152 @@
           "coordinate": "C10",
           "data_type": "d",
           "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": true,
+            "color": "C00000",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "[h]:mm",
+          "value": {
+            "kind": "duration_seconds",
+            "value": 28740.0
+          }
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C11",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C12",
+          "data_type": "d",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": true,
+            "color": "1E7145",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "[h]:mm",
+          "value": {
+            "kind": "duration_seconds",
+            "value": 28860.0
+          }
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C13",
+          "data_type": "n",
+          "fill": {
+            "fg": "F2F5F9",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C14",
+          "data_type": "d",
+          "fill": {
             "fg": "FFFFFF",
             "type": "solid"
           },
@@ -650,47 +2954,154 @@
           }
         },
         {
-          "alignment": {
-            "horizontal": "center",
-            "vertical": "center",
-            "wrap_text": false
-          },
+          "alignment": null,
           "border": {
             "bottom": {
-              "color": "1A5C9E",
+              "color": "C8D8EC",
               "style": "thin"
             },
             "left": {
-              "color": "1A5C9E",
+              "color": "C8D8EC",
               "style": "thin"
             },
             "right": {
-              "color": "1A5C9E",
+              "color": "C8D8EC",
               "style": "thin"
             },
             "top": {
-              "color": "1A5C9E",
+              "color": "C8D8EC",
               "style": "thin"
             }
           },
-          "coordinate": "C12",
-          "data_type": "d",
+          "coordinate": "C15",
+          "data_type": "n",
           "fill": {
-            "fg": "1F3864",
+            "fg": "F2F5F9",
             "type": "solid"
           },
-          "font": {
-            "bold": true,
-            "color": "FFFFFF",
-            "italic": false,
-            "name": "Segoe UI",
-            "size": 14.0
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
           },
-          "number_format": "[h]:mm",
-          "value": {
-            "kind": "duration_seconds",
-            "value": 172800.0
-          }
+          "coordinate": "C16",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C17",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C18",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C19",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
         },
         {
           "alignment": {
@@ -721,6 +3132,306 @@
           "value": "=COLABORADOR TESTE"
         },
         {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C20",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C21",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C22",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C23",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C24",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C25",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C26",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C27",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C28",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C29",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
           "alignment": {
             "horizontal": "left",
             "vertical": "center",
@@ -747,6 +3458,259 @@
           },
           "number_format": "General",
           "value": "Desenvolvedor Sênior"
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C30",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C31",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C32",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C33",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C34",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C35",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C36",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "1A5C9E",
+              "style": "thin"
+            },
+            "left": {
+              "color": "1A5C9E",
+              "style": "thin"
+            },
+            "right": {
+              "color": "1A5C9E",
+              "style": "thin"
+            },
+            "top": {
+              "color": "1A5C9E",
+              "style": "thin"
+            }
+          },
+          "coordinate": "C38",
+          "data_type": "d",
+          "fill": {
+            "fg": "1F3864",
+            "type": "solid"
+          },
+          "font": {
+            "bold": true,
+            "color": "FFFFFF",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 14.0
+          },
+          "number_format": "[h]:mm",
+          "value": {
+            "kind": "duration_seconds",
+            "value": 172800.0
+          }
         },
         {
           "alignment": {
@@ -860,11 +3824,7 @@
           }
         },
         {
-          "alignment": {
-            "horizontal": "center",
-            "vertical": "center",
-            "wrap_text": false
-          },
+          "alignment": null,
           "border": {
             "bottom": {
               "color": "C8D8EC",
@@ -884,30 +3844,17 @@
             }
           },
           "coordinate": "C8",
-          "data_type": "d",
+          "data_type": "n",
           "fill": {
-            "fg": "FFF2CC",
+            "fg": "FFFFFF",
             "type": "solid"
           },
-          "font": {
-            "bold": true,
-            "color": "C00000",
-            "italic": false,
-            "name": "Segoe UI",
-            "size": 10.0
-          },
-          "number_format": "[h]:mm",
-          "value": {
-            "kind": "duration_seconds",
-            "value": 28740.0
-          }
+          "font": null,
+          "number_format": "General",
+          "value": null
         },
         {
-          "alignment": {
-            "horizontal": "center",
-            "vertical": "center",
-            "wrap_text": false
-          },
+          "alignment": null,
           "border": {
             "bottom": {
               "color": "C8D8EC",
@@ -927,23 +3874,14 @@
             }
           },
           "coordinate": "C9",
-          "data_type": "d",
+          "data_type": "n",
           "fill": {
-            "fg": "FFF2CC",
+            "fg": "EEF4FB",
             "type": "solid"
           },
-          "font": {
-            "bold": true,
-            "color": "1E7145",
-            "italic": false,
-            "name": "Segoe UI",
-            "size": 10.0
-          },
-          "number_format": "[h]:mm",
-          "value": {
-            "kind": "duration_seconds",
-            "value": 28860.0
-          }
+          "font": null,
+          "number_format": "General",
+          "value": null
         },
         {
           "alignment": {
@@ -972,6 +3910,146 @@
           "coordinate": "D10",
           "data_type": "s",
           "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "=COLABORADOR TESTE"
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D11",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D12",
+          "data_type": "s",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "=COLABORADOR TESTE"
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D13",
+          "data_type": "n",
+          "fill": {
+            "fg": "F2F5F9",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D14",
+          "data_type": "s",
+          "fill": {
             "fg": "FFFFFF",
             "type": "solid"
           },
@@ -984,6 +4062,666 @@
           },
           "number_format": "General",
           "value": "=COLABORADOR TESTE"
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D15",
+          "data_type": "n",
+          "fill": {
+            "fg": "F2F5F9",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D16",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D17",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D18",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D19",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D20",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D21",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D22",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D23",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D24",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D25",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D26",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D27",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D28",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D29",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D30",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D31",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D32",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D33",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D34",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D35",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "D36",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
         },
         {
           "alignment": null,
@@ -1005,7 +4743,7 @@
               "style": "thin"
             }
           },
-          "coordinate": "D12",
+          "coordinate": "D38",
           "data_type": "n",
           "fill": {
             "fg": "1F3864",
@@ -1096,11 +4834,7 @@
           "value": "=COLABORADOR TESTE"
         },
         {
-          "alignment": {
-            "horizontal": "left",
-            "vertical": "center",
-            "wrap_text": false
-          },
+          "alignment": null,
           "border": {
             "bottom": {
               "color": "C8D8EC",
@@ -1120,27 +4854,17 @@
             }
           },
           "coordinate": "D8",
-          "data_type": "s",
+          "data_type": "n",
           "fill": {
-            "fg": "FFF2CC",
+            "fg": "FFFFFF",
             "type": "solid"
           },
-          "font": {
-            "bold": false,
-            "color": "1F3864",
-            "italic": false,
-            "name": "Segoe UI",
-            "size": 10.0
-          },
+          "font": null,
           "number_format": "General",
-          "value": "=COLABORADOR TESTE"
+          "value": null
         },
         {
-          "alignment": {
-            "horizontal": "left",
-            "vertical": "center",
-            "wrap_text": false
-          },
+          "alignment": null,
           "border": {
             "bottom": {
               "color": "C8D8EC",
@@ -1160,20 +4884,14 @@
             }
           },
           "coordinate": "D9",
-          "data_type": "s",
+          "data_type": "n",
           "fill": {
-            "fg": "FFF2CC",
+            "fg": "EEF4FB",
             "type": "solid"
           },
-          "font": {
-            "bold": false,
-            "color": "1F3864",
-            "italic": false,
-            "name": "Segoe UI",
-            "size": 10.0
-          },
+          "font": null,
           "number_format": "General",
-          "value": "=COLABORADOR TESTE"
+          "value": null
         },
         {
           "alignment": {
@@ -1202,6 +4920,146 @@
           "coordinate": "E10",
           "data_type": "s",
           "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Desenvolvedor Sênior"
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E11",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E12",
+          "data_type": "s",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Desenvolvedor Sênior"
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E13",
+          "data_type": "n",
+          "fill": {
+            "fg": "F2F5F9",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E14",
+          "data_type": "s",
+          "fill": {
             "fg": "FFFFFF",
             "type": "solid"
           },
@@ -1214,6 +5072,666 @@
           },
           "number_format": "General",
           "value": "Desenvolvedor Sênior"
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E15",
+          "data_type": "n",
+          "fill": {
+            "fg": "F2F5F9",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E16",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E17",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E18",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E19",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E20",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E21",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E22",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E23",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E24",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E25",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E26",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E27",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E28",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E29",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E30",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E31",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E32",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E33",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E34",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E35",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "E36",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
         },
         {
           "alignment": null,
@@ -1235,7 +5753,7 @@
               "style": "thin"
             }
           },
-          "coordinate": "E12",
+          "coordinate": "E38",
           "data_type": "n",
           "fill": {
             "fg": "1F3864",
@@ -1326,11 +5844,7 @@
           "value": "Desenvolvedor Sênior"
         },
         {
-          "alignment": {
-            "horizontal": "left",
-            "vertical": "center",
-            "wrap_text": false
-          },
+          "alignment": null,
           "border": {
             "bottom": {
               "color": "C8D8EC",
@@ -1350,27 +5864,17 @@
             }
           },
           "coordinate": "E8",
-          "data_type": "s",
+          "data_type": "n",
           "fill": {
-            "fg": "FFF2CC",
+            "fg": "FFFFFF",
             "type": "solid"
           },
-          "font": {
-            "bold": false,
-            "color": "1F3864",
-            "italic": false,
-            "name": "Segoe UI",
-            "size": 10.0
-          },
+          "font": null,
           "number_format": "General",
-          "value": "Desenvolvedor Sênior"
+          "value": null
         },
         {
-          "alignment": {
-            "horizontal": "left",
-            "vertical": "center",
-            "wrap_text": false
-          },
+          "alignment": null,
           "border": {
             "bottom": {
               "color": "C8D8EC",
@@ -1390,20 +5894,14 @@
             }
           },
           "coordinate": "E9",
-          "data_type": "s",
+          "data_type": "n",
           "fill": {
-            "fg": "FFF2CC",
+            "fg": "EEF4FB",
             "type": "solid"
           },
-          "font": {
-            "bold": false,
-            "color": "1F3864",
-            "italic": false,
-            "name": "Segoe UI",
-            "size": 10.0
-          },
+          "font": null,
           "number_format": "General",
-          "value": "Desenvolvedor Sênior"
+          "value": null
         },
         {
           "alignment": {
@@ -1432,6 +5930,146 @@
           "coordinate": "F10",
           "data_type": "s",
           "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Presencial"
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F11",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F12",
+          "data_type": "s",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "1F3864",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 10.0
+          },
+          "number_format": "General",
+          "value": "Presencial"
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F13",
+          "data_type": "n",
+          "fill": {
+            "fg": "F2F5F9",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": {
+            "horizontal": "center",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F14",
+          "data_type": "s",
+          "fill": {
             "fg": "FFFFFF",
             "type": "solid"
           },
@@ -1444,6 +6082,666 @@
           },
           "number_format": "General",
           "value": "Presencial"
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F15",
+          "data_type": "n",
+          "fill": {
+            "fg": "F2F5F9",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F16",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F17",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F18",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F19",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F20",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F21",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F22",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F23",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F24",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F25",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F26",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F27",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F28",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F29",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F30",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F31",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F32",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F33",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F34",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F35",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "F36",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
         },
         {
           "alignment": null,
@@ -1465,7 +6763,7 @@
               "style": "thin"
             }
           },
-          "coordinate": "F12",
+          "coordinate": "F38",
           "data_type": "n",
           "fill": {
             "fg": "1F3864",
@@ -1556,11 +6854,7 @@
           "value": "Presencial"
         },
         {
-          "alignment": {
-            "horizontal": "center",
-            "vertical": "center",
-            "wrap_text": false
-          },
+          "alignment": null,
           "border": {
             "bottom": {
               "color": "C8D8EC",
@@ -1580,27 +6874,17 @@
             }
           },
           "coordinate": "F8",
-          "data_type": "s",
+          "data_type": "n",
           "fill": {
-            "fg": "FFF2CC",
+            "fg": "FFFFFF",
             "type": "solid"
           },
-          "font": {
-            "bold": false,
-            "color": "1F3864",
-            "italic": false,
-            "name": "Segoe UI",
-            "size": 10.0
-          },
+          "font": null,
           "number_format": "General",
-          "value": "Presencial"
+          "value": null
         },
         {
-          "alignment": {
-            "horizontal": "center",
-            "vertical": "center",
-            "wrap_text": false
-          },
+          "alignment": null,
           "border": {
             "bottom": {
               "color": "C8D8EC",
@@ -1620,20 +6904,14 @@
             }
           },
           "coordinate": "F9",
-          "data_type": "s",
+          "data_type": "n",
           "fill": {
-            "fg": "FFF2CC",
+            "fg": "EEF4FB",
             "type": "solid"
           },
-          "font": {
-            "bold": false,
-            "color": "1F3864",
-            "italic": false,
-            "name": "Segoe UI",
-            "size": 10.0
-          },
+          "font": null,
           "number_format": "General",
-          "value": "Presencial"
+          "value": null
         },
         {
           "alignment": {
@@ -1662,6 +6940,156 @@
           "coordinate": "G10",
           "data_type": "s",
           "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "000000",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 11.0
+          },
+          "number_format": "General",
+          "value": "Atividade padrão"
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G11",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G12",
+          "data_type": "s",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "000000",
+            "italic": false,
+            "name": "Segoe UI",
+            "size": 11.0
+          },
+          "number_format": "General",
+          "value": "=HYPERLINK(\"https://example.invalid\")"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G13",
+          "data_type": "s",
+          "fill": {
+            "fg": "F2F5F9",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "64748B",
+            "italic": true,
+            "name": "Segoe UI",
+            "size": 11.0
+          },
+          "number_format": "General",
+          "value": "(Feriado) Independência do Brasil"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G14",
+          "data_type": "s",
+          "fill": {
             "fg": "FFFFFF",
             "type": "solid"
           },
@@ -1674,6 +7102,676 @@
           },
           "number_format": "General",
           "value": "Texto com controle   removido"
+        },
+        {
+          "alignment": {
+            "horizontal": "left",
+            "vertical": "center",
+            "wrap_text": false
+          },
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G15",
+          "data_type": "s",
+          "fill": {
+            "fg": "F2F5F9",
+            "type": "solid"
+          },
+          "font": {
+            "bold": false,
+            "color": "64748B",
+            "italic": true,
+            "name": "Segoe UI",
+            "size": 11.0
+          },
+          "number_format": "General",
+          "value": "(Folga)"
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G16",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G17",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G18",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G19",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G20",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G21",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G22",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G23",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G24",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G25",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G26",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G27",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G28",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G29",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G30",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G31",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G32",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G33",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFF2CC",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G34",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G35",
+          "data_type": "n",
+          "fill": {
+            "fg": "EEF4FB",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
+        },
+        {
+          "alignment": null,
+          "border": {
+            "bottom": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "left": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "right": {
+              "color": "C8D8EC",
+              "style": "thin"
+            },
+            "top": {
+              "color": "C8D8EC",
+              "style": "thin"
+            }
+          },
+          "coordinate": "G36",
+          "data_type": "n",
+          "fill": {
+            "fg": "FFFFFF",
+            "type": "solid"
+          },
+          "font": null,
+          "number_format": "General",
+          "value": null
         },
         {
           "alignment": null,
@@ -1695,7 +7793,7 @@
               "style": "thin"
             }
           },
-          "coordinate": "G12",
+          "coordinate": "G38",
           "data_type": "n",
           "fill": {
             "fg": "1F3864",
@@ -1786,11 +7884,7 @@
           "value": "Override do dia"
         },
         {
-          "alignment": {
-            "horizontal": "left",
-            "vertical": "center",
-            "wrap_text": false
-          },
+          "alignment": null,
           "border": {
             "bottom": {
               "color": "C8D8EC",
@@ -1810,27 +7904,17 @@
             }
           },
           "coordinate": "G8",
-          "data_type": "s",
+          "data_type": "n",
           "fill": {
-            "fg": "FFF2CC",
+            "fg": "FFFFFF",
             "type": "solid"
           },
-          "font": {
-            "bold": false,
-            "color": "000000",
-            "italic": false,
-            "name": "Segoe UI",
-            "size": 11.0
-          },
+          "font": null,
           "number_format": "General",
-          "value": "Atividade padrão"
+          "value": null
         },
         {
-          "alignment": {
-            "horizontal": "left",
-            "vertical": "center",
-            "wrap_text": false
-          },
+          "alignment": null,
           "border": {
             "bottom": {
               "color": "C8D8EC",
@@ -1850,20 +7934,14 @@
             }
           },
           "coordinate": "G9",
-          "data_type": "s",
+          "data_type": "n",
           "fill": {
-            "fg": "FFF2CC",
+            "fg": "EEF4FB",
             "type": "solid"
           },
-          "font": {
-            "bold": false,
-            "color": "000000",
-            "italic": false,
-            "name": "Segoe UI",
-            "size": 11.0
-          },
+          "font": null,
           "number_format": "General",
-          "value": "=HYPERLINK(\"https://example.invalid\")"
+          "value": null
         }
       ],
       "column_widths": {
@@ -1877,11 +7955,11 @@
       },
       "freeze_panes": "A7",
       "merged_ranges": [
-        "A12:B12",
-        "A14:G14",
         "A1:G1",
         "A2:B2",
+        "A38:B38",
         "A3:B3",
+        "A40:G40",
         "A4:B4",
         "C2:G2",
         "C3:G3",
@@ -1891,12 +7969,38 @@
       "row_heights": {
         "1": 36.0,
         "10": 18.0,
-        "11": 6.0,
-        "12": 28.0,
-        "14": 14.0,
+        "11": 18.0,
+        "12": 18.0,
+        "13": 18.0,
+        "14": 18.0,
+        "15": 18.0,
+        "16": 18.0,
+        "17": 18.0,
+        "18": 18.0,
+        "19": 18.0,
         "2": 18.0,
+        "20": 18.0,
+        "21": 18.0,
+        "22": 18.0,
+        "23": 18.0,
+        "24": 18.0,
+        "25": 18.0,
+        "26": 18.0,
+        "27": 18.0,
+        "28": 18.0,
+        "29": 18.0,
         "3": 18.0,
+        "30": 18.0,
+        "31": 18.0,
+        "32": 18.0,
+        "33": 18.0,
+        "34": 18.0,
+        "35": 18.0,
+        "36": 18.0,
+        "37": 6.0,
+        "38": 28.0,
         "4": 18.0,
+        "40": 14.0,
         "5": 8.0,
         "6": 28.0,
         "7": 18.0,

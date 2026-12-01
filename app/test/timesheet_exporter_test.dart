@@ -69,6 +69,35 @@ void main() {
     expect(XlsxSafeText.sanitize('=HYPERLINK("x")'), '=HYPERLINK("x")');
   });
 
+  test('keeps work hours and labels a worked national holiday', () async {
+    final dir = await Directory.systemTemp.createTemp('oktaponto_xlsx_');
+    addTearDown(() => dir.delete(recursive: true));
+    const profile = ProfileSettingsModel(
+      employeeName: 'Pessoa',
+      jobTitle: 'Dev',
+      workMode: 'Presencial',
+    );
+    const exporter = ExcelTimesheetExporter();
+    final result = await exporter.exportMonth(
+      MonthSummary(
+        year: 2026,
+        month: 5,
+        days: [complete(DateTime(2026, 5, 1), 480)],
+      ),
+      profile,
+      dir.path,
+    );
+    final excel = Excel.decodeBytes(
+      await File(result.outputPath).readAsBytes(),
+    );
+    final sheet = excel['Planilha1'];
+    expect(sheet.cell(CellIndex.indexByString('C7')).value, isNotNull);
+    expect(
+      sheet.cell(CellIndex.indexByString('G7')).value.toString(),
+      contains('(Feriado) Dia do Trabalho'),
+    );
+  });
+
   test(
     'exports numeric duration, safe text, freeze panes and no-overwrite',
     () async {
@@ -90,6 +119,24 @@ void main() {
             activity: '=HYPERLINK("https://example.invalid")',
           ),
           complete(DateTime(2026, 9, 4), 479),
+          WorkDaySummary(
+            date: DateTime(2026, 9, 2),
+            punches: const [],
+            status: WorkDayStatus.empty,
+            workedMinutes: 0,
+            includeInTimesheet: false,
+            activity: null,
+            issues: const [],
+          ),
+          WorkDaySummary(
+            date: DateTime(2026, 9, 7),
+            punches: const [],
+            status: WorkDayStatus.empty,
+            workedMinutes: 0,
+            includeInTimesheet: true,
+            activity: null,
+            issues: const [],
+          ),
         ],
       );
       const exporter = ExcelTimesheetExporter();
@@ -103,6 +150,20 @@ void main() {
       final sheet = excel['Planilha1'];
       expect(sheet.showGridLines, isFalse);
       expect(sheet.frozenRows, 6);
+      for (var row = 7; row <= 36; row++) {
+        expect(sheet.cell(CellIndex.indexByString('A$row')).value, isNotNull);
+      }
+      expect(sheet.cell(CellIndex.indexByString('C8')).value, isNull);
+      expect(sheet.cell(CellIndex.indexByString('D8')).value, isNull);
+      expect(
+        sheet.cell(CellIndex.indexByString('G8')).value.toString(),
+        '(Folga)',
+      );
+      expect(sheet.cell(CellIndex.indexByString('C13')).value, isNull);
+      expect(
+        sheet.cell(CellIndex.indexByString('G13')).value.toString(),
+        contains('(Feriado) Independência do Brasil'),
+      );
       final durationValue = sheet.cell(CellIndex.indexByString('C7')).value;
       expect(
         durationValue,
@@ -119,7 +180,7 @@ void main() {
         contains('HYPERLINK'),
       );
       expect(
-        sheet.cell(CellIndex.indexByString('G8')).value.toString(),
+        sheet.cell(CellIndex.indexByString('G10')).value.toString(),
         contains('Padrão'),
       );
       final fmt = sheet

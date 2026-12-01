@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import calendar
 import tempfile
 import unittest
 from datetime import date
@@ -10,6 +11,14 @@ from openpyxl import load_workbook
 
 from timesheet_app.excel.generator import generate_timesheet_batch, generate_timesheet_xlsx
 from timesheet_app.models import ProfileConfig, TimesheetRecord
+
+
+def row_for_day(day: date) -> int:
+    return 6 + day.day
+
+
+def total_row_for_month(day: date) -> int:
+    return 8 + calendar.monthrange(day.year, day.month)[1]
 
 
 class ExcelGeneratorTest(unittest.TestCase):
@@ -29,10 +38,13 @@ class ExcelGeneratorTest(unittest.TestCase):
             ws = wb["Planilha1"]
             self.assertFalse(ws.sheet_view.showGridLines)
             self.assertEqual(ws.freeze_panes, "A7")
-            # Dados começam na linha 7; Domingo 0:00 não entra.
-            self.assertEqual(ws["A7"].value.strftime("%d/%m/%Y"), "08/06/2026")
-            self.assertEqual(ws["C7"].number_format, "[h]:mm")
-            total_cell = ws["C10"]
+            # Há uma linha por dia do mês; o domingo explicitamente excluído
+            # aparece como folga sem horas, e o total fica após o calendário.
+            self.assertEqual(ws["A14"].value.strftime("%d/%m/%Y"), "08/06/2026")
+            self.assertIsNone(ws["C13"].value)
+            self.assertEqual(ws["G13"].value, "(Folga)")
+            self.assertEqual(ws["C14"].number_format, "[h]:mm")
+            total_cell = ws[f"C{total_row_for_month(date(2026, 6, 1))}"]
             self.assertEqual(total_cell.number_format, "[h]:mm")
             self.assertFalse(isinstance(total_cell.value, str) and total_cell.value.startswith("="))
             self.assertNotEqual(total_cell.data_type, "f")
@@ -50,10 +62,73 @@ class ExcelGeneratorTest(unittest.TestCase):
             output = Path(tmp) / "timesheet.xlsx"
             generate_timesheet_xlsx(records, output, profile=ProfileConfig())
             wb = load_workbook(output, data_only=True)
-            cell = wb["Planilha1"]["C7"]
+            cell = wb["Planilha1"][f"C{row_for_day(date(2026, 6, 8))}"]
             self.assertEqual(cell.number_format, "[h]:mm")
             self.assertTrue(hasattr(cell.value, "total_seconds"))
             self.assertEqual(int(cell.value.total_seconds() // 60), 24 * 60)
+            wb.close()
+
+    def test_lists_every_day_and_marks_folga_and_national_holiday(self) -> None:
+        records = [
+            TimesheetRecord(date(2026, 9, 1), "Terça-feira", 480, True),
+            TimesheetRecord(date(2026, 9, 7), "Segunda-feira", 0, True),
+            TimesheetRecord(date(2026, 9, 8), "Terça-feira", 0, False),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "timesheet.xlsx"
+            generate_timesheet_xlsx(records, output, profile=ProfileConfig())
+            wb = load_workbook(output, data_only=False)
+            ws = wb["Planilha1"]
+            self.assertEqual(
+                [ws.cell(row, 1).value.day for row in range(7, 37)],
+                list(range(1, 31)),
+            )
+            self.assertIsNone(ws["C8"].value)
+            self.assertIsNone(ws["D8"].value)
+            self.assertEqual(ws["G13"].value, "(Feriado) Independência do Brasil")
+            self.assertEqual(ws["G14"].value, "(Folga)")
+            self.assertEqual(ws["C13"].value, None)
+            self.assertEqual(ws["C14"].value, None)
+            self.assertEqual(ws["G13"].fill.fgColor.rgb[-6:], "F2F5F9")
+            self.assertEqual(ws["G14"].fill.fgColor.rgb[-6:], "F2F5F9")
+            self.assertEqual(ws["A38"].value, "TOTAL DE HORAS")
+            self.assertEqual(ws["A40"].value.endswith("folga / feriado"), True)
+            wb.close()
+
+    def test_unresolved_national_holiday_still_blocks_export(self) -> None:
+        record = TimesheetRecord(
+            date(2026, 9, 7),
+            "Segunda-feira",
+            0,
+            True,
+            status="revisar",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, "inválidos ou não resolvidos"):
+                generate_timesheet_xlsx(
+                    [
+                        TimesheetRecord(date(2026, 9, 1), "Terça-feira", 480, True),
+                        record,
+                    ],
+                    Path(tmp) / "timesheet.xlsx",
+                    profile=ProfileConfig(),
+                )
+
+    def test_worked_national_holiday_keeps_hours_and_adds_label(self) -> None:
+        record = TimesheetRecord(
+            date(2026, 5, 1),
+            "Sexta-feira",
+            480,
+            True,
+            atividade="Deploy",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "timesheet.xlsx"
+            generate_timesheet_xlsx([record], output, profile=ProfileConfig())
+            wb = load_workbook(output, data_only=True)
+            ws = wb["Planilha1"]
+            self.assertIsNotNone(ws["C7"].value)
+            self.assertEqual(ws["G7"].value, "(Feriado) Dia do Trabalho · Deploy")
             wb.close()
 
     def test_activity_uses_record_override_then_profile_default(self) -> None:
@@ -69,12 +144,13 @@ class ExcelGeneratorTest(unittest.TestCase):
             )
             wb = load_workbook(output, data_only=True)
             ws = wb["Planilha1"]
-            self.assertEqual(ws["G7"].value, "Deploy")
-            self.assertEqual(ws["G8"].value, "Desenvolvimento")
+            self.assertEqual(ws["G14"].value, "Deploy")
+            self.assertEqual(ws["G15"].value, "Desenvolvimento")
 
     def test_batch_generates_one_file_per_month_and_does_not_overwrite(self) -> None:
         records = [
             TimesheetRecord(date(2026, 6, 8), "Segunda-feira", 480, True),
+            TimesheetRecord(date(2026, 6, 10), "Quarta-feira", 0, False),
             TimesheetRecord(date(2026, 7, 1), "Quarta-feira", 450, True),
         ]
         with tempfile.TemporaryDirectory() as tmp:
@@ -84,6 +160,9 @@ class ExcelGeneratorTest(unittest.TestCase):
             self.assertEqual(len(second), 2)
             self.assertTrue(all(result.output_path.exists() for result in first + second))
             self.assertNotEqual(first[0].output_path, second[0].output_path)
+            wb = load_workbook(first[0].output_path, data_only=False)
+            self.assertEqual(wb["Planilha1"]["G16"].value, "(Folga)")
+            wb.close()
 
     def test_edited_record_respects_include_false(self) -> None:
         records = [
@@ -110,10 +189,10 @@ class ExcelGeneratorTest(unittest.TestCase):
             wb = load_workbook(output, data_only=False)
             ws = wb["Planilha1"]
             self.assertEqual(ws["C2"].data_type, "s")
-            self.assertEqual(ws["D7"].data_type, "s")
-            self.assertEqual(ws["G7"].data_type, "s")
+            self.assertEqual(ws["D14"].data_type, "s")
+            self.assertEqual(ws["G14"].data_type, "s")
             self.assertEqual(ws["C2"].value, "=1+1")
-            self.assertEqual(ws["D7"].value, "=1+1")
+            self.assertEqual(ws["D14"].value, "=1+1")
 
     def test_record_above_24_hours_is_rejected_at_export_boundary(self) -> None:
         records = [TimesheetRecord(date(2026, 6, 8), "Segunda-feira", 24 * 60 + 1, True)]
@@ -136,7 +215,7 @@ class ExcelGeneratorTest(unittest.TestCase):
             output = Path(tmp) / "timesheet.xlsx"
             generate_timesheet_xlsx(records, output, profile=ProfileConfig())
             wb = load_workbook(output, data_only=True)
-            self.assertEqual(wb["Planilha1"]["B7"].value, "Segunda-feira")
+            self.assertEqual(wb["Planilha1"]["B14"].value, "Segunda-feira")
             wb.close()
 
     def test_excel_illegal_control_characters_are_sanitized(self) -> None:
@@ -145,7 +224,7 @@ class ExcelGeneratorTest(unittest.TestCase):
             output = Path(tmp) / "timesheet.xlsx"
             generate_timesheet_xlsx(records, output, profile=ProfileConfig())
             wb = load_workbook(output, data_only=True)
-            self.assertEqual(wb["Planilha1"]["G7"].value, "Deploy ok")
+            self.assertEqual(wb["Planilha1"]["G14"].value, "Deploy ok")
             wb.close()
 
     def test_atomic_save_preserves_existing_file_on_failure(self) -> None:

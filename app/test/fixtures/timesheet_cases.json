@@ -28,9 +28,21 @@
     },
     {
       "date": "2026-09-07",
+      "worked_minutes": 0,
+      "activity": "",
+      "include": true
+    },
+    {
+      "date": "2026-09-08",
       "worked_minutes": 1440,
       "activity": "Texto com controle \u0007 removido",
       "include": true
+    },
+    {
+      "date": "2026-09-09",
+      "worked_minutes": 0,
+      "activity": "",
+      "include": false
     }
   ]
 }
