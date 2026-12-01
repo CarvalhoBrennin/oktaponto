@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -13,6 +15,7 @@ import '../../reminders/domain/reminder_sync.dart';
 import '../../reminders/presentation/reminder_hooks.dart';
 import '../../schedule/presentation/schedule_provider.dart';
 import '../../schedule/presentation/widgets/schedule_settings_section.dart';
+import '../../timesheet/domain/timesheet_email_settings.dart';
 import 'widgets/settings_group.dart';
 
 /// Configurações — linguagem de produto, não de implementação.
@@ -32,7 +35,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   final _job = TextEditingController();
   final _mode = TextEditingController();
   final _activity = TextEditingController();
+  final _hrEmail = TextEditingController();
+  final _microsoftClientId = TextEditingController();
   var _loadedProfile = false;
+  var _emailSettingsLoaded = false;
+  var _microsoftAccountConnected = false;
   var _saving = false;
   var _reminderBusy = false;
   var _resetBusy = false;
@@ -53,6 +60,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     _job.dispose();
     _mode.dispose();
     _activity.dispose();
+    _hrEmail.dispose();
+    _microsoftClientId.dispose();
     super.dispose();
   }
 
@@ -65,6 +74,32 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       _job.text = profile.jobTitle;
       _mode.text = profile.workMode;
       _activity.text = profile.defaultActivity;
+      unawaited(_hydrateEmailSettings());
+    });
+  }
+
+  Future<void> _hydrateEmailSettings() async {
+    late final TimesheetEmailSettings settings;
+    try {
+      settings = await ref.read(timesheetEmailSettingsStoreProvider).load();
+    } catch (error) {
+      _showError(error);
+      return;
+    }
+    var connected = false;
+    try {
+      connected = await ref
+          .read(timesheetEmailSenderProvider)
+          .hasMicrosoftAccount();
+    } catch (_) {
+      // Settings still load if secure storage needs recovery on this device.
+    }
+    if (!mounted) return;
+    setState(() {
+      _hrEmail.text = settings.hrEmail;
+      _microsoftClientId.text = settings.microsoftClientId;
+      _emailSettingsLoaded = true;
+      _microsoftAccountConnected = connected;
     });
   }
 
@@ -79,6 +114,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   Future<void> _saveProfile() async {
     if (_saving) return;
+    if (!_emailSettingsLoaded) {
+      _showMessage('Aguarde o carregamento das configurações e tente de novo.');
+      return;
+    }
+    final hrEmail = _hrEmail.text.trim();
+    if (!RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(hrEmail)) {
+      _showError(StateError('Informe um email válido para o RH.'));
+      return;
+    }
     setState(() => _saving = true);
     try {
       await ref
@@ -91,8 +135,31 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               defaultActivity: _activity.text.trim(),
             ),
           );
+      await ref
+          .read(timesheetEmailSettingsStoreProvider)
+          .save(
+            TimesheetEmailSettings(
+              hrEmail: hrEmail,
+              microsoftClientId: _microsoftClientId.text.trim(),
+            ),
+          );
       ref.invalidate(profileProvider);
       _showMessage('Dados salvos.');
+    } catch (error) {
+      _showError(error);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _disconnectMicrosoftAccount() async {
+    if (_saving) return;
+    setState(() => _saving = true);
+    try {
+      await ref.read(timesheetEmailSenderProvider).disconnectMicrosoftAccount();
+      if (!mounted) return;
+      setState(() => _microsoftAccountConnected = false);
+      _showMessage('Conta Microsoft desconectada.');
     } catch (error) {
       _showError(error);
     } finally {
@@ -233,6 +300,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     try {
       // Cancel OS state first; if this fails, do not claim a full reset.
       await ref.read(notificationServiceProvider).cancelAll();
+      await ref.read(timesheetEmailSenderProvider).disconnectMicrosoftAccount();
+      await ref.read(timesheetEmailSettingsStoreProvider).clear();
       await ref.read(dataResetServiceProvider).clearAll();
       // A jornada mora nas preferências do aparelho, fora do banco: limpar
       // tudo precisa devolver o app ao estado de primeira abertura.
@@ -242,6 +311,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       _job.clear();
       _mode.clear();
       _activity.clear();
+      _hrEmail.text = defaultHrEmail;
+      _microsoftClientId.clear();
+      _emailSettingsLoaded = true;
+      _microsoftAccountConnected = false;
       ref.invalidate(profileProvider);
       ref.invalidate(remindersProvider);
       ref.invalidate(daySummaryProvider);
@@ -323,7 +396,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           SettingsGroup(
             title: 'Seus dados no timesheet',
             description:
-                'Aparecem no cabeçalho do arquivo gerado no fechamento do mês.',
+                'Aparecem no arquivo e definem o destino do envio automático.',
             children: [
               TextField(
                 controller: _name,
@@ -353,6 +426,64 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   labelText: 'Atividade padrão',
                   helperText: 'Usada nos dias sem atividade específica',
                 ),
+              ),
+              const SizedBox(height: HfSpace.md),
+              TextField(
+                controller: _hrEmail,
+                keyboardType: TextInputType.emailAddress,
+                autocorrect: false,
+                decoration: const InputDecoration(
+                  labelText: 'Email do RH',
+                  helperText: 'Destino padrão do timesheet enviado por email.',
+                ),
+              ),
+              const SizedBox(height: HfSpace.md),
+              TextField(
+                controller: _microsoftClientId,
+                keyboardType: TextInputType.text,
+                autocorrect: false,
+                enableSuggestions: false,
+                decoration: const InputDecoration(
+                  labelText: 'Microsoft Client ID',
+                  helperText:
+                      'ID público do app registrado no Microsoft Entra; '
+                      'não é uma senha.',
+                ),
+              ),
+              const SizedBox(height: HfSpace.sm),
+              Text(
+                'No Microsoft Entra, registre um app para contas '
+                'organizacionais. Em Permissões de API, adicione Microsoft '
+                'Graph > Mail.Send (Delegada); em Autenticação > Configurações '
+                'avançadas, habilite fluxos de cliente público. Cole aqui o '
+                'Application (client) ID. O primeiro envio pedirá sua '
+                'autorização Microsoft.',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: HfSpace.sm),
+              Row(
+                children: [
+                  Icon(
+                    _microsoftAccountConnected
+                        ? Icons.check_circle_outline_rounded
+                        : Icons.info_outline_rounded,
+                    size: 18,
+                  ),
+                  const SizedBox(width: HfSpace.sm),
+                  Expanded(
+                    child: Text(
+                      _microsoftAccountConnected
+                          ? 'Conta Microsoft conectada'
+                          : 'Conta Microsoft ainda não conectada',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ),
+                  if (_microsoftAccountConnected)
+                    TextButton(
+                      onPressed: _saving ? null : _disconnectMicrosoftAccount,
+                      child: const Text('Desconectar'),
+                    ),
+                ],
               ),
               const SizedBox(height: HfSpace.lg),
               Align(
@@ -407,8 +538,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           SettingsGroup(
             title: 'Dados e privacidade',
             description:
-                'O OktaPonto funciona sem conta, sem internet e sem acesso a '
-                'câmera ou localização. Tudo fica guardado só neste aparelho.',
+                'Batidas e preferências ficam neste aparelho. O timesheet só '
+                'é enviado ao RH quando você toca em “Enviar para RH”.',
             children: [
               Align(
                 alignment: Alignment.centerLeft,

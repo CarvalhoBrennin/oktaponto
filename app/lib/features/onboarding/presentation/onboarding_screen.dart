@@ -322,8 +322,8 @@ class _WelcomePage extends StatelessWidget {
     return const _Page(
       title: 'Bem-vindo ao OktaPonto',
       subtitle:
-          'Um lugar só para acompanhar a sua jornada de trabalho — sem conta, '
-          'sem internet, tudo guardado neste aparelho.',
+          'Registre os pontos sem cadastro e sem internet. O envio opcional do '
+          'timesheet ao RH usa sua conta Microsoft.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

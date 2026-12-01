@@ -1,7 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/design/hf_semantics.dart';
 import '../../../core/design/hf_tokens.dart';
@@ -16,6 +18,7 @@ import '../../punch/domain/models.dart';
 import '../../punch/presentation/work_day_editor.dart';
 import '../../schedule/presentation/schedule_provider.dart';
 import '../../settings/presentation/settings_button.dart';
+import '../../timesheet/domain/timesheet_email_sender.dart';
 import '../../timesheet/domain/timesheet_source_signature.dart';
 import '../domain/workday_fill.dart';
 import '../domain/weekly_distribution.dart';
@@ -127,6 +130,147 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  Future<void> _emailCurrent() async {
+    final export = _lastExport;
+    final signature = _lastExportSignature;
+    if (export == null || signature == null || _busy) return;
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    var invalidateExport = false;
+    try {
+      final currentMonth = await ref.refresh(
+        monthSummaryProvider(_month).future,
+      );
+      final profile = await ref.read(settingsRepositoryProvider).getProfile();
+      final currentSignature = timesheetSourceSignature(currentMonth, profile);
+      if (currentSignature != signature) {
+        invalidateExport = true;
+        throw StateError(
+          'Os dados mudaram desde a última geração. Gere o timesheet '
+          'novamente antes de enviar.',
+        );
+      }
+      if (!await File(export.outputPath).exists()) {
+        invalidateExport = true;
+        throw StateError('O XLSX não existe mais. Gere o timesheet novamente.');
+      }
+
+      final emailSettings = await ref
+          .read(timesheetEmailSettingsStoreProvider)
+          .load();
+      final sent = await ref
+          .read(timesheetEmailSenderProvider)
+          .sendTimesheet(
+            filePath: export.outputPath,
+            monthYear: export.monthYear,
+            recipient: emailSettings.hrEmail,
+            microsoftClientId: emailSettings.microsoftClientId,
+            authorizeMicrosoftAccount: _authorizeMicrosoftAccount,
+          );
+      if (!mounted || !sent) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Envio do timesheet aceito para ${emailSettings.hrEmail}.',
+          ),
+        ),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _error = friendlyError(error);
+        if (invalidateExport) {
+          _lastExport = null;
+          _lastExportSignature = null;
+        }
+      });
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<bool> _authorizeMicrosoftAccount(
+    MicrosoftDeviceCodePrompt prompt,
+  ) async {
+    if (!mounted) return false;
+    return await showDialog<bool>(
+          context: context,
+          builder: (dialogContext) => AlertDialog(
+            title: const Text('Conectar conta Microsoft'),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Para enviar automaticamente, autorize o OktaPonto uma vez '
+                  'na sua conta Microsoft.',
+                ),
+                const SizedBox(height: HfSpace.md),
+                SelectableText(
+                  prompt.userCode,
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
+                TextButton.icon(
+                  onPressed: () async {
+                    await Clipboard.setData(
+                      ClipboardData(text: prompt.userCode),
+                    );
+                    if (dialogContext.mounted) {
+                      ScaffoldMessenger.of(dialogContext).showSnackBar(
+                        const SnackBar(content: Text('Código copiado.')),
+                      );
+                    }
+                  },
+                  icon: const Icon(Icons.copy_rounded, size: 18),
+                  label: const Text('Copiar código'),
+                ),
+                TextButton.icon(
+                  onPressed: () async {
+                    var opened = false;
+                    try {
+                      opened = await launchUrl(
+                        prompt.verificationUri,
+                        mode: LaunchMode.externalApplication,
+                      );
+                    } catch (_) {
+                      // Report launch failures in the dialog without aborting
+                      // the device-code session.
+                    }
+                    if (!opened && dialogContext.mounted) {
+                      ScaffoldMessenger.of(dialogContext).showSnackBar(
+                        const SnackBar(
+                          content: Text('Não foi possível abrir o navegador.'),
+                        ),
+                      );
+                    }
+                  },
+                  icon: const Icon(Icons.open_in_browser_rounded, size: 18),
+                  label: const Text('Abrir verificação Microsoft'),
+                ),
+                Text(
+                  'Digite o código no navegador. Depois volte e toque em '
+                  '“Já autorizei”.',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, false),
+                child: const Text('Cancelar'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(dialogContext, true),
+                child: const Text('Já autorizei'),
+              ),
+            ],
+          ),
+        ) ??
+        false;
   }
 
   Future<void> _fillMissingDays(
@@ -278,6 +422,7 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
                   exportIsStale: _lastExport != null && !exportIsCurrent,
                   onExport: () => _export(month),
                   onShare: _shareCurrent,
+                  onEmail: _emailCurrent,
                   onOpenDay: (date) => showWorkDayEditor(context, ref, date),
                   onFillMissingDays: () =>
                       _fillMissingDays(missingDays, fillPattern),
@@ -308,6 +453,7 @@ class _MonthCloseBody extends StatelessWidget {
     required this.exportIsStale,
     required this.onExport,
     required this.onShare,
+    required this.onEmail,
     required this.onOpenDay,
     required this.onFillMissingDays,
     required this.onMarkFolga,
@@ -324,6 +470,7 @@ class _MonthCloseBody extends StatelessWidget {
   final bool exportIsStale;
   final VoidCallback onExport;
   final VoidCallback onShare;
+  final VoidCallback onEmail;
   final Future<void> Function(DateTime date) onOpenDay;
   final Future<void> Function() onFillMissingDays;
   final Future<void> Function(DateTime date) onMarkFolga;
@@ -569,6 +716,7 @@ class _MonthCloseBody extends StatelessWidget {
                       export: lastExport!,
                       busy: busy,
                       onShare: onShare,
+                      onEmail: onEmail,
                     ),
                   ],
                 ],
@@ -689,11 +837,13 @@ class _ExportResult extends StatelessWidget {
     required this.export,
     required this.busy,
     required this.onShare,
+    required this.onEmail,
   });
 
   final TimesheetGenerationResult export;
   final bool busy;
   final VoidCallback onShare;
+  final VoidCallback onEmail;
 
   @override
   Widget build(BuildContext context) {
@@ -744,7 +894,13 @@ class _ExportResult extends StatelessWidget {
             ),
           ),
           const SizedBox(height: HfSpace.lg),
-          FilledButton.tonalIcon(
+          FilledButton.icon(
+            onPressed: busy ? null : onEmail,
+            icon: const Icon(Icons.send_rounded, size: 18),
+            label: const Text('Enviar para RH'),
+          ),
+          const SizedBox(height: HfSpace.sm),
+          OutlinedButton.icon(
             onPressed: busy ? null : onShare,
             icon: const Icon(Icons.ios_share_rounded, size: 18),
             label: const Text('Compartilhar'),

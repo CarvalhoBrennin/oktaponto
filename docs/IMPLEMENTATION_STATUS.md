@@ -4,7 +4,7 @@ Data da revisão/hardening: 2026-09-09.
 
 ## Implementado
 
-- Aplicativo Flutter/Dart offline-first, sem backend, login, câmera, localização ou OCR.
+- Aplicativo Flutter/Dart offline-first, sem backend, câmera, localização ou OCR. Não exige conta para uso local; a autorização Microsoft é opcional e serve apenas para o envio do timesheet ao RH.
 - Drift/SQLite com `punches`, `work_days`, `punch_audit`, `profile_settings` e `reminders`.
 - Batidas como fonte autoritativa; totais são derivados e o fechamento revalida a derivação.
 - Máquina de estados Entrada → Saída → Retorno → Saída final e bloqueio da quinta batida.
@@ -57,6 +57,7 @@ O `app/tool/release_gate.sh` falha explicitamente se lockfile, goldens ou device
 - **Folga explícita:** o editor de dia agora tem o interruptor "Marcar como folga" e o Fechamento tem um atalho por dia na lista "Dias úteis sem batidas". Folga continua persistida como `include_in_timesheet = 0`, é ignorada pelo preenchimento automático e aparece como "Folga" no histórico, no fechamento e em sua linha do timesheet XLSX. O contrato XLSX foi atualizado pela ADR-0001.
 - **Lembrete da última sexta:** dois avisos por mês (quinta e sexta, às 09:00), agendados como ocorrências pontuais para os próximos três meses e recalculados a cada abertura/retorno do app. Não depende da jornada configurada.
 - **Ícone Android:** nova arte regenerável por `python app/tool/generate_icons.py`. O launcher/adaptive usam fundo azul-marinho com marca laranja; o ícone pequeno das notificações virou uma silhueta branca transparente instalada pelo bootstrap (`ic_stat_oktaponto`) para não aparecer como quadrado branco.
+- **Envio do timesheet ao RH:** botão explícito envia o XLSX gerado por Microsoft Graph (`Mail.Send` delegada). O Client ID e destinatário padrão ficam nas configurações locais; o primeiro envio pede login Microsoft por código de dispositivo e guarda apenas o refresh token no armazenamento seguro do Android. Depende do usuário criar o registro Entra e preencher o Client ID. O servidor Graph aceitar o pedido (HTTP 202) não confirma a entrega final do email.
 
 Verificação registrada na etapa anterior: legado 142/142, `app/tool` 3/3, contrato XLSX Python, schema v1, `py_compile` dos scripts Python e `git diff --check`: **aprovados**. Nesta retomada, a cadência mensal foi ajustada para um aviso por dia (quinta e sexta às 09:00). Flutter/Dart não estão disponíveis neste host; `dart format`, `flutter analyze`, `flutter test` e o build do APK seguem como gates pendentes no CI.
 

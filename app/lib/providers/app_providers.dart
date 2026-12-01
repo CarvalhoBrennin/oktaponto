@@ -17,7 +17,11 @@ import '../features/reminders/domain/reminder.dart';
 import '../features/schedule/presentation/schedule_provider.dart';
 import '../features/settings/domain/data_reset_service.dart';
 import '../features/timesheet/data/excel_timesheet_exporter.dart';
+import '../features/timesheet/data/microsoft_graph_timesheet_email_sender.dart';
+import '../features/timesheet/data/prefs_timesheet_email_settings_store.dart';
 import '../features/timesheet/data/share_service.dart';
+import '../features/timesheet/domain/timesheet_email_sender.dart';
+import '../features/timesheet/domain/timesheet_email_settings.dart';
 import '../features/timesheet/domain/timesheet_exporter.dart';
 
 final databaseProvider = Provider<AppDatabase>((ref) {
@@ -65,6 +69,17 @@ final overtimeReportExporterProvider = Provider<OvertimeReportExporter>(
 final shareServiceProvider = Provider<FileShareService>(
   (ref) => const NativeFileShareService(),
 );
+final timesheetEmailSettingsStoreProvider =
+    Provider<TimesheetEmailSettingsStore>(
+      (ref) => const PrefsTimesheetEmailSettingsStore(),
+    );
+final timesheetEmailSenderProvider = Provider<TimesheetEmailSender>((ref) {
+  final sender = MicrosoftGraphTimesheetEmailSender(
+    tokens: SecureMicrosoftRefreshTokenStore(),
+  );
+  ref.onDispose(sender.close);
+  return sender;
+});
 final notificationServiceProvider = Provider<LocalNotificationService>(
   (ref) => LocalNotificationService.instance,
 );

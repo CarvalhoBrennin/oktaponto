@@ -15,3 +15,4 @@
 | Política de segundos | não especificado | timestamps exatos são armazenados; cálculo/export convertem diferenças inteiras para minutos por truncamento |
 | Signing Android/iOS | não especificado | não configurado |
 | Dias do calendário no timesheet XLSX | ADR-0001 aceita | uma linha por dia do mês; folgas e feriados ficam sem horas e recebem rótulo discreto |
+| Envio manual do XLSX por Microsoft Graph | ADR-0002 aceita | envio só após toque do usuário; OAuth delegado, sem senha ou backend; Client ID configurado localmente |
