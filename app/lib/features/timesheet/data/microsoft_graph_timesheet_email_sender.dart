@@ -41,12 +41,11 @@ final class SecureMicrosoftRefreshTokenStore
 
 final class MicrosoftGraphTimesheetEmailSender implements TimesheetEmailSender {
   MicrosoftGraphTimesheetEmailSender({
-    required MicrosoftRefreshTokenStore tokens,
+    required this._tokens,
     http.Client? client,
     DateTime Function()? now,
     Future<void> Function(Duration duration)? delay,
-  }) : _tokens = tokens,
-       _client = client ?? http.Client(),
+  }) : _client = client ?? http.Client(),
        _ownsClient = client == null,
        _now = now ?? DateTime.now,
        _delay = delay ?? _defaultDelay;
