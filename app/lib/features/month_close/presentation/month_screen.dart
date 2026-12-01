@@ -173,6 +173,42 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
     }
   }
 
+  /// Marca um dia da lista de preenchimento como folga.
+  ///
+  /// A exclusão do timesheet já é o mecanismo persistido que o preenchimento
+  /// automático respeita; aqui ela só ganha um rótulo explícito e um atalho no
+  /// lugar onde o usuário decidiu não preencher o dia.
+  Future<void> _markAsFolga(DateTime date) async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final repository = ref.read(workDayRepositoryProvider);
+      final metadata = await repository.getDay(date);
+      await repository.upsert(metadata.copyWith(includeInTimesheet: false));
+      if (!mounted) return;
+      ref.invalidate(daySummaryProvider(date));
+      ref.invalidate(monthSummaryProvider(_month));
+      await ref.read(monthSummaryProvider(_month).future);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            '${dayAndMonthPt(date)} marcado como folga. '
+            'O preenchimento automático vai ignorar este dia.',
+          ),
+        ),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _error = friendlyError(error));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final asyncMonth = ref.watch(monthSummaryProvider(_month));
@@ -245,6 +281,7 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
                   onOpenDay: (date) => showWorkDayEditor(context, ref, date),
                   onFillMissingDays: () =>
                       _fillMissingDays(missingDays, fillPattern),
+                  onMarkFolga: _markAsFolga,
                   onRefresh: () => guardedRefresh(
                     () async =>
                         ref.refresh(monthSummaryProvider(_month).future),
@@ -273,6 +310,7 @@ class _MonthCloseBody extends StatelessWidget {
     required this.onShare,
     required this.onOpenDay,
     required this.onFillMissingDays,
+    required this.onMarkFolga,
     required this.onRefresh,
   });
 
@@ -288,6 +326,7 @@ class _MonthCloseBody extends StatelessWidget {
   final VoidCallback onShare;
   final Future<void> Function(DateTime date) onOpenDay;
   final Future<void> Function() onFillMissingDays;
+  final Future<void> Function(DateTime date) onMarkFolga;
   final Future<void> Function() onRefresh;
 
   /// Dias incluídos no timesheet que ainda não fecham.
@@ -304,6 +343,38 @@ class _MonthCloseBody extends StatelessWidget {
                 day.workedMinutes <= 0),
       )
       .toList();
+
+  /// Abre uma lista compacta só com os dias que o preenchimento consideraria.
+  ///
+  /// Fica num diálogo para não empurrar o restante do fechamento para fora da
+  /// tela: a lista de pendências precisa continuar visível sem rolagem.
+  Future<void> _pickFolga(BuildContext context) async {
+    final date = await showDialog<DateTime>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Marcar dia como folga'),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final day in missingDays)
+                ListTile(
+                  title: Text('${weekdayPt(day)}, ${dayAndMonthPt(day)}'),
+                  onTap: () => Navigator.pop(context, day),
+                ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancelar'),
+          ),
+        ],
+      ),
+    );
+    if (date != null) await onMarkFolga(date);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -361,33 +432,54 @@ class _MonthCloseBody extends StatelessWidget {
                     tone: HfNoticeTone.info,
                     message:
                         'O preenchimento usa quatro horários por dia. '
-                        'Feriados, dias com batidas e dias excluídos ficam '
-                        'como estão; os horários podem ser editados depois '
-                        'no Histórico.',
+                        'Feriados, dias com batidas e dias marcados como folga '
+                        'ficam como estão; os horários podem ser editados '
+                        'depois no Histórico.',
                   ),
                   if (error != null && !hasAnyRecord) ...[
                     const SizedBox(height: HfSpace.md),
                     HfNotice(tone: HfNoticeTone.error, message: error!),
                   ],
                   const SizedBox(height: HfSpace.md),
-                  SizedBox(
-                    height: HfSize.primaryAction,
-                    child: FilledButton.icon(
-                      onPressed: busy ? null : onFillMissingDays,
-                      icon: busy
-                          ? const SizedBox.square(
-                              dimension: 18,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2.2,
-                              ),
-                            )
-                          : const Icon(Icons.auto_fix_high_outlined),
-                      label: Text(
-                        busy
-                            ? 'Preenchendo...'
-                            : 'Preencher ${missingDays.length} ${missingDays.length == 1 ? 'dia' : 'dias'}',
+                  Row(
+                    children: [
+                      Expanded(
+                        child: SizedBox(
+                          height: HfSize.primaryAction,
+                          child: FilledButton.icon(
+                            onPressed: busy ? null : onFillMissingDays,
+                            icon: busy
+                                ? const SizedBox.square(
+                                    dimension: 18,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2.2,
+                                    ),
+                                  )
+                                : const Icon(Icons.auto_fix_high_outlined),
+                            label: Text(
+                              busy
+                                  ? 'Preenchendo...'
+                                  : 'Preencher ${missingDays.length} ${missingDays.length == 1 ? 'dia' : 'dias'}',
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
+                      const SizedBox(width: HfSpace.sm),
+                      Tooltip(
+                        message: 'Marcar um dia como folga',
+                        child: SizedBox(
+                          height: HfSize.primaryAction,
+                          width: HfSize.primaryAction,
+                          child: OutlinedButton(
+                            onPressed: busy ? null : () => _pickFolga(context),
+                            style: OutlinedButton.styleFrom(
+                              padding: EdgeInsets.zero,
+                            ),
+                            child: const Icon(Icons.beach_access_outlined),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),

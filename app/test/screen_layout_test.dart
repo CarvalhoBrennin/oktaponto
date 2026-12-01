@@ -233,6 +233,44 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  testWidgets('marcar folga tira o dia do preenchimento automático', (
+    tester,
+  ) async {
+    final fixture = await _fixture();
+    addTearDown(() async {
+      fixture.container.dispose();
+      await fixture.database.close();
+    });
+    await _pump(
+      tester,
+      fixture.container,
+      const MonthScreen(),
+      size: _regular,
+      theme: AppTheme.light,
+    );
+
+    expect(
+      find.text('4 dias úteis estão sem registros até ontem.'),
+      findsOneWidget,
+    );
+    await tester.tap(find.byIcon(Icons.beach_access_outlined));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Marcar dia como folga'), findsOneWidget);
+    expect(find.byType(ListTile), findsNWidgets(4));
+    await tester.tap(find.byType(ListTile).first);
+    // A gravação usa o executor SQLite real; ele precisa do loop de eventos.
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 200)),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('3 dias úteis estão sem registros até ontem.'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('o histórico lista os dias registrados do mês', (tester) async {
     final fixture = await _fixture();
     addTearDown(() async {

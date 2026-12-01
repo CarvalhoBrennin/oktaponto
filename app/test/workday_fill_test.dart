@@ -65,6 +65,25 @@ void main() {
     ]);
   });
 
+  test('dias marcados como folga não recebem batidas automáticas', () {
+    final month = MonthSummary(
+      year: 2026,
+      month: 9,
+      // A folga é persistida como exclusão do timesheet e vira uma linha do
+      // mês; o preenchimento precisa continuar ignorando essa data.
+      days: [_day(3, include: false)],
+    );
+
+    final missing = missingScheduledWorkdays(
+      month: month,
+      schedule: WorkSchedule.defaults,
+      now: DateTime(2026, 9, 10),
+    );
+
+    expect(missing, isNot(contains(DateTime(2026, 9, 3))));
+    expect(missing, contains(DateTime(2026, 9, 4)));
+  });
+
   test('skips national holidays that fall on scheduled weekdays', () {
     final missing = missingScheduledWorkdays(
       month: MonthSummary(year: 2026, month: 4, days: const []),

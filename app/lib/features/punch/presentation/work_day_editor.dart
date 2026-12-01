@@ -48,7 +48,7 @@ class _WorkDaySheet extends ConsumerStatefulWidget {
 class _WorkDaySheetState extends ConsumerState<_WorkDaySheet> {
   late final TextEditingController _activity;
   late final TextEditingController _note;
-  var _include = true;
+  var _folga = false;
   var _metadataLoaded = false;
   var _saving = false;
   String? _error;
@@ -75,7 +75,7 @@ class _WorkDaySheetState extends ConsumerState<_WorkDaySheet> {
           .getDay(widget.date);
       if (!mounted) return;
       setState(() {
-        _include = metadata.includeInTimesheet;
+        _folga = !metadata.includeInTimesheet;
         _activity.text = metadata.activity ?? '';
         _note.text = metadata.note ?? '';
         _metadataLoaded = true;
@@ -103,7 +103,7 @@ class _WorkDaySheetState extends ConsumerState<_WorkDaySheet> {
           .upsert(
             WorkDayMetadata(
               localDate: localDateKey(widget.date),
-              includeInTimesheet: _include,
+              includeInTimesheet: !_folga,
               activity: _activity.text.trim().isEmpty
                   ? null
                   : _activity.text.trim(),
@@ -287,15 +287,19 @@ class _WorkDaySheetState extends ConsumerState<_WorkDaySheet> {
               children: [
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  value: _include,
+                  value: _folga,
                   onChanged: _metadataLoaded
-                      ? (value) => setState(() => _include = value)
+                      ? (value) => setState(() => _folga = value)
                       : null,
-                  title: const Text('Incluir este dia no timesheet'),
+                  secondary: Icon(
+                    Icons.beach_access_outlined,
+                    color: theme.colorScheme.primary,
+                  ),
+                  title: const Text('Marcar como folga'),
                   subtitle: Text(
-                    _include
-                        ? 'Entra no total do mês.'
-                        : 'Fica fora do arquivo gerado.',
+                    _folga
+                        ? 'Não entra no timesheet e é ignorado pelo preenchimento automático.'
+                        : 'Entra no total do mês.',
                     style: theme.textTheme.bodySmall,
                   ),
                 ),

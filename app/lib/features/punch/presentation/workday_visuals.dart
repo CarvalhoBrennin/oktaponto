@@ -55,6 +55,16 @@ WorkdayVisual visualForPhase(HfSemantics hf, WorkdayPhase phase) {
 /// Aparência de um dia no histórico e no fechamento, onde o que importa é se
 /// o registro está completo, incompleto ou precisa de atenção.
 WorkdayVisual visualForDay(HfSemantics hf, WorkDaySummary day) {
+  // Folga é uma decisão explícita do usuário, não um estado das batidas. Vem
+  // antes de qualquer validação para que um dia fora do timesheet nunca apareça
+  // como pendência só porque não tem quatro registros.
+  if (!day.includeInTimesheet) {
+    return WorkdayVisual(
+      role: hf.resting,
+      icon: Icons.beach_access_outlined,
+      label: 'Folga',
+    );
+  }
   if (day.status == WorkDayStatus.invalid || day.hasBlockingIssues) {
     return WorkdayVisual(
       role: hf.attention,
