@@ -20,9 +20,10 @@ void main() {
   });
 
   test('Sexta-feira Santa acompanha a Páscoa em cada ano', () {
-    DateTime goodFridayOf(int year) => nationalHolidaysOf(
-      year,
-    ).singleWhere((holiday) => holiday.name == 'Sexta-feira Santa').date;
+    DateTime goodFridayOf(int year) =>
+        nationalHolidaysOf(year)
+            .singleWhere((holiday) => holiday.name == 'Sexta-feira Santa')
+            .date;
 
     expect(goodFridayOf(2024), DateTime(2024, 3, 29));
     expect(goodFridayOf(2025), DateTime(2025, 4, 18));

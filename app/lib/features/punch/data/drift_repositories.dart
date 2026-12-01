@@ -61,9 +61,10 @@ final class DriftPunchRepository implements PunchRepository {
   }
 
   @override
-  Stream<List<Punch>> watchDay(DateTime localDate) => _activeDayQuery(
-    localDateKey(localDate),
-  ).watch().map((rows) => rows.map(_mapPunch).toList(growable: false));
+  Stream<List<Punch>> watchDay(DateTime localDate) =>
+      _activeDayQuery(localDateKey(localDate))
+          .watch()
+          .map((rows) => rows.map(_mapPunch).toList(growable: false));
 
   @override
   Stream<List<Punch>> watchMonth(int year, int month) {

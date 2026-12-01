@@ -98,102 +98,99 @@ void main() {
     );
   });
 
-  test(
-    'exports numeric duration, safe text, freeze panes and no-overwrite',
-    () async {
-      final dir = await Directory.systemTemp.createTemp('oktaponto_xlsx_');
-      addTearDown(() => dir.delete(recursive: true));
-      const profile = ProfileSettingsModel(
-        employeeName: 'Pessoa',
-        jobTitle: 'Dev',
-        workMode: 'Presencial',
-        defaultActivity: 'Padrão',
-      );
-      final month = MonthSummary(
-        year: 2026,
-        month: 9,
-        days: [
-          complete(
-            DateTime(2026, 9, 1),
-            480,
-            activity: '=HYPERLINK("https://example.invalid")',
-          ),
-          complete(DateTime(2026, 9, 4), 479),
-          WorkDaySummary(
-            date: DateTime(2026, 9, 2),
-            punches: const [],
-            status: WorkDayStatus.empty,
-            workedMinutes: 0,
-            includeInTimesheet: false,
-            activity: null,
-            issues: const [],
-          ),
-          WorkDaySummary(
-            date: DateTime(2026, 9, 7),
-            punches: const [],
-            status: WorkDayStatus.empty,
-            workedMinutes: 0,
-            includeInTimesheet: true,
-            activity: null,
-            issues: const [],
-          ),
-        ],
-      );
-      const exporter = ExcelTimesheetExporter();
-      final results = await Future.wait(
-        List.generate(4, (_) => exporter.exportMonth(month, profile, dir.path)),
-      );
-      expect(results.map((r) => r.outputPath).toSet().length, 4);
-      final excel = Excel.decodeBytes(
-        await File(results.first.outputPath).readAsBytes(),
-      );
-      final sheet = excel['Planilha1'];
-      expect(sheet.showGridLines, isFalse);
-      expect(sheet.frozenRows, 6);
-      for (var row = 7; row <= 36; row++) {
-        expect(sheet.cell(CellIndex.indexByString('A$row')).value, isNotNull);
-      }
-      expect(sheet.cell(CellIndex.indexByString('C8')).value, isNull);
-      expect(sheet.cell(CellIndex.indexByString('D8')).value, isNull);
-      expect(
-        sheet.cell(CellIndex.indexByString('G8')).value.toString(),
-        '(Folga)',
-      );
-      expect(sheet.cell(CellIndex.indexByString('C13')).value, isNull);
-      expect(
-        sheet.cell(CellIndex.indexByString('G13')).value.toString(),
-        contains('(Feriado) Independência do Brasil'),
-      );
-      final durationValue = sheet.cell(CellIndex.indexByString('C7')).value;
-      expect(
-        durationValue,
-        anyOf(isA<DoubleCellValue>(), isA<TimeCellValue>()),
-        reason:
-            'C7 deve ser duração numérica (Double) ou Time com formato [h]:mm; obtido $durationValue',
-      );
-      expect(
-        sheet.cell(CellIndex.indexByString('G7')).value,
-        isA<TextCellValue>(),
-      );
-      expect(
-        sheet.cell(CellIndex.indexByString('G7')).value.toString(),
-        contains('HYPERLINK'),
-      );
-      expect(
-        sheet.cell(CellIndex.indexByString('G10')).value.toString(),
-        contains('Padrão'),
-      );
-      final fmt = sheet
-          .cell(CellIndex.indexByString('C7'))
-          .cellStyle
-          ?.numberFormat
-          .formatCode;
-      expect(
-        fmt,
-        anyOf('[h]:mm', 'h:mm', contains('h:mm')),
-        reason:
-            'Formato de duração deve ser [h]:mm (ou h:mm compatível); obtido $fmt',
-      );
-    },
-  );
+  test('exports numeric duration, safe text, freeze panes and no-overwrite', () async {
+    final dir = await Directory.systemTemp.createTemp('oktaponto_xlsx_');
+    addTearDown(() => dir.delete(recursive: true));
+    const profile = ProfileSettingsModel(
+      employeeName: 'Pessoa',
+      jobTitle: 'Dev',
+      workMode: 'Presencial',
+      defaultActivity: 'Padrão',
+    );
+    final month = MonthSummary(
+      year: 2026,
+      month: 9,
+      days: [
+        complete(
+          DateTime(2026, 9, 1),
+          480,
+          activity: '=HYPERLINK("https://example.invalid")',
+        ),
+        complete(DateTime(2026, 9, 4), 479),
+        WorkDaySummary(
+          date: DateTime(2026, 9, 2),
+          punches: const [],
+          status: WorkDayStatus.empty,
+          workedMinutes: 0,
+          includeInTimesheet: false,
+          activity: null,
+          issues: const [],
+        ),
+        WorkDaySummary(
+          date: DateTime(2026, 9, 7),
+          punches: const [],
+          status: WorkDayStatus.empty,
+          workedMinutes: 0,
+          includeInTimesheet: true,
+          activity: null,
+          issues: const [],
+        ),
+      ],
+    );
+    const exporter = ExcelTimesheetExporter();
+    final results = await Future.wait(
+      List.generate(4, (_) => exporter.exportMonth(month, profile, dir.path)),
+    );
+    expect(results.map((r) => r.outputPath).toSet().length, 4);
+    final excel = Excel.decodeBytes(
+      await File(results.first.outputPath).readAsBytes(),
+    );
+    final sheet = excel['Planilha1'];
+    expect(sheet.showGridLines, isFalse);
+    expect(sheet.frozenRows, 6);
+    for (var row = 7; row <= 36; row++) {
+      expect(sheet.cell(CellIndex.indexByString('A$row')).value, isNotNull);
+    }
+    expect(sheet.cell(CellIndex.indexByString('C8')).value, isNull);
+    expect(sheet.cell(CellIndex.indexByString('D8')).value, isNull);
+    expect(
+      sheet.cell(CellIndex.indexByString('G8')).value.toString(),
+      '(Folga)',
+    );
+    expect(sheet.cell(CellIndex.indexByString('C13')).value, isNull);
+    expect(
+      sheet.cell(CellIndex.indexByString('G13')).value.toString(),
+      contains('(Feriado) Independência do Brasil'),
+    );
+    final durationValue = sheet.cell(CellIndex.indexByString('C7')).value;
+    expect(
+      durationValue,
+      anyOf(isA<DoubleCellValue>(), isA<TimeCellValue>()),
+      reason:
+          'C7 deve ser duração numérica (Double) ou Time com formato [h]:mm; obtido $durationValue',
+    );
+    expect(
+      sheet.cell(CellIndex.indexByString('G7')).value,
+      isA<TextCellValue>(),
+    );
+    expect(
+      sheet.cell(CellIndex.indexByString('G7')).value.toString(),
+      contains('HYPERLINK'),
+    );
+    expect(
+      sheet.cell(CellIndex.indexByString('G10')).value.toString(),
+      contains('Padrão'),
+    );
+    final fmt = sheet
+        .cell(CellIndex.indexByString('C7'))
+        .cellStyle
+        ?.numberFormat
+        .formatCode;
+    expect(
+      fmt,
+      anyOf('[h]:mm', 'h:mm', contains('h:mm')),
+      reason:
+          'Formato de duração deve ser [h]:mm (ou h:mm compatível); obtido $fmt',
+    );
+  });
 }

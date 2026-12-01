@@ -108,66 +108,58 @@ void main() {
     expect(summary.issues.any((i) => i.code == 'worked_over_24h'), isTrue);
   });
 
-  test(
-    'input timestamps out of order fail closed instead of being normalized away',
-    () {
-      final summary = calculator.calculate(DateTime(2026, 9, 1), [
-        p(1, 8, 0, PunchKind.in_),
-        p(3, 13, 0, PunchKind.in_),
-        p(2, 12, 0, PunchKind.out),
-        p(4, 17, 0, PunchKind.out),
-      ], metadata);
-      expect(summary.status, WorkDayStatus.invalid);
-      expect(
-        summary.issues.any(
-          (i) => i.code == 'timestamps_not_strictly_increasing',
-        ),
-        isTrue,
-      );
-    },
-  );
+  test('input timestamps out of order fail closed instead of being normalized away', () {
+    final summary = calculator.calculate(DateTime(2026, 9, 1), [
+      p(1, 8, 0, PunchKind.in_),
+      p(3, 13, 0, PunchKind.in_),
+      p(2, 12, 0, PunchKind.out),
+      p(4, 17, 0, PunchKind.out),
+    ], metadata);
+    expect(summary.status, WorkDayStatus.invalid);
+    expect(
+      summary.issues.any((i) => i.code == 'timestamps_not_strictly_increasing'),
+      isTrue,
+    );
+  });
 
-  test(
-    'timestamp whose reconstructed local day crosses midnight requires manual review',
-    () {
-      final summary = calculator.calculate(DateTime(2026, 9, 1), [
-        Punch(
-          id: 1,
-          occurredAtUtc: DateTime.utc(2026, 9, 1, 20),
-          localDate: '2026-09-01',
-          utcOffsetMinutes: 0,
-          kind: PunchKind.in_,
-          isEdited: false,
-        ),
-        Punch(
-          id: 2,
-          occurredAtUtc: DateTime.utc(2026, 9, 1, 23),
-          localDate: '2026-09-01',
-          utcOffsetMinutes: 0,
-          kind: PunchKind.out,
-          isEdited: false,
-        ),
-        Punch(
-          id: 3,
-          occurredAtUtc: DateTime.utc(2026, 9, 2),
-          localDate: '2026-09-01',
-          utcOffsetMinutes: 0,
-          kind: PunchKind.in_,
-          isEdited: true,
-        ),
-        Punch(
-          id: 4,
-          occurredAtUtc: DateTime.utc(2026, 9, 2, 2),
-          localDate: '2026-09-01',
-          utcOffsetMinutes: 0,
-          kind: PunchKind.out,
-          isEdited: true,
-        ),
-      ], metadata);
-      expect(summary.status, WorkDayStatus.invalid);
-      expect(summary.issues.any((i) => i.code == 'cross_local_date'), isTrue);
-    },
-  );
+  test('timestamp whose reconstructed local day crosses midnight requires manual review', () {
+    final summary = calculator.calculate(DateTime(2026, 9, 1), [
+      Punch(
+        id: 1,
+        occurredAtUtc: DateTime.utc(2026, 9, 1, 20),
+        localDate: '2026-09-01',
+        utcOffsetMinutes: 0,
+        kind: PunchKind.in_,
+        isEdited: false,
+      ),
+      Punch(
+        id: 2,
+        occurredAtUtc: DateTime.utc(2026, 9, 1, 23),
+        localDate: '2026-09-01',
+        utcOffsetMinutes: 0,
+        kind: PunchKind.out,
+        isEdited: false,
+      ),
+      Punch(
+        id: 3,
+        occurredAtUtc: DateTime.utc(2026, 9, 2),
+        localDate: '2026-09-01',
+        utcOffsetMinutes: 0,
+        kind: PunchKind.in_,
+        isEdited: true,
+      ),
+      Punch(
+        id: 4,
+        occurredAtUtc: DateTime.utc(2026, 9, 2, 2),
+        localDate: '2026-09-01',
+        utcOffsetMinutes: 0,
+        kind: PunchKind.out,
+        isEdited: true,
+      ),
+    ], metadata);
+    expect(summary.status, WorkDayStatus.invalid);
+    expect(summary.issues.any((i) => i.code == 'cross_local_date'), isTrue);
+  });
 
   test('include=false excludes an otherwise complete day', () {
     final summary = calculator.calculate(
