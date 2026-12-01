@@ -43,7 +43,6 @@ jobs:
 
   android-release:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master'
-    needs: flutter-quality
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -62,6 +61,8 @@ jobs:
       - run: ./tool/bootstrap_platforms.sh
       - run: flutter pub get
       - run: dart run build_runner build --delete-conflicting-outputs
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: flutter analyze
       - run: flutter build apk --release
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
