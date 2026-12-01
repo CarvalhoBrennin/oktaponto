@@ -36,7 +36,7 @@ class ScheduleSettingsSection extends ConsumerWidget {
             children: [
               Text(
                 'Você ainda não definiu sua jornada. Sem ela, o app não '
-                'calcula a meta do dia nem manda lembretes automáticos.',
+                'calcula a meta do dia nem manda lembretes de jornada.',
                 style: theme.textTheme.bodyMedium,
               ),
               const SizedBox(height: HfSpace.lg),

@@ -4,6 +4,7 @@ import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../schedule/domain/schedule_reminders.dart';
+import '../domain/month_close_reminders.dart';
 import '../domain/reminder.dart';
 
 /// Faixas de identificador das notificações.
@@ -41,7 +42,11 @@ final class LocalNotificationService {
 
   Future<void> initialize() async {
     if (!_pluginInitialized) {
-      const android = AndroidInitializationSettings('@mipmap/ic_launcher');
+      // Ícone pequeno de notificação: precisa ser uma silhueta branca sobre
+      // transparência. Usar o launcher aqui vira um quadrado branco no Android.
+      const android = AndroidInitializationSettings(
+        '@drawable/ic_stat_oktaponto',
+      );
       const ios = DarwinInitializationSettings(
         requestAlertPermission: false,
         requestBadgePermission: false,
@@ -122,27 +127,32 @@ final class LocalNotificationService {
     await _plugin.cancelAll();
   }
 
-  /// Synchronizes recurring reminders from both the work schedule and the
-  /// manual reminder list.
+  /// Synchronizes the manual list, the work schedule and the month-close
+  /// reminders.
   ///
-  /// Both sets share one scheduler, so independently calling `cancelAll`
-  /// would let the last caller erase the other set. Serialize reconciliations
-  /// so their scheduling and cleanup steps cannot interleave.
+  /// All three sets share one scheduler, so independently calling `cancelAll`
+  /// would let the last caller erase the others. Serialize reconciliations so
+  /// their scheduling and cleanup steps cannot interleave.
   ///
   /// Os da jornada são pontuais: um por dia e horário da janela calculada por
   /// `upcomingScheduleReminders`. Os da lista manual continuam semanais.
   Future<void> rescheduleAll(
     List<ReminderConfig> reminders, {
     List<ScheduledReminderOccurrence> scheduleOccurrences = const [],
+    List<MonthCloseReminderOccurrence> monthCloseOccurrences = const [],
   }) {
     final reminderSnapshot = List<ReminderConfig>.unmodifiable(reminders);
     final occurrenceSnapshot = List<ScheduledReminderOccurrence>.unmodifiable(
       scheduleOccurrences,
     );
+    final monthCloseSnapshot = List<MonthCloseReminderOccurrence>.unmodifiable(
+      monthCloseOccurrences,
+    );
     final operation = _rescheduleQueue.then<void>(
       (_) => _applyReschedule(
         reminderSnapshot,
         scheduleOccurrences: occurrenceSnapshot,
+        monthCloseOccurrences: monthCloseSnapshot,
       ),
     );
     _rescheduleQueue = operation.catchError((Object _) {});
@@ -152,10 +162,13 @@ final class LocalNotificationService {
   Future<void> _applyReschedule(
     List<ReminderConfig> reminders, {
     required List<ScheduledReminderOccurrence> scheduleOccurrences,
+    required List<MonthCloseReminderOccurrence> monthCloseOccurrences,
   }) async {
     await initialize();
     final enabled = reminders.where((item) => item.enabled).toList();
-    if (enabled.isNotEmpty || scheduleOccurrences.isNotEmpty) {
+    if (enabled.isNotEmpty ||
+        scheduleOccurrences.isNotEmpty ||
+        monthCloseOccurrences.isNotEmpty) {
       await _requireTimezone();
     }
     final desiredIds = <int>{};
@@ -169,6 +182,11 @@ final class LocalNotificationService {
       final id = _scheduleBase + index;
       desiredIds.add(id);
       await _scheduleOccurrence(id, occurrence);
+    }
+    for (final occurrence in monthCloseOccurrences) {
+      final id = monthCloseNotificationId(occurrence);
+      desiredIds.add(id);
+      await _scheduleOneShot(id, occurrence.at, occurrence.message);
     }
     await _cancelRecurringExcept(desiredIds);
   }
@@ -209,12 +227,14 @@ final class LocalNotificationService {
   Future<void> _scheduleOccurrence(
     int id,
     ScheduledReminderOccurrence occurrence,
-  ) async {
-    final at = occurrence.at;
+  ) => _scheduleOneShot(id, occurrence.at, occurrence.reminder.message);
+
+  /// Um disparo pontual, usado tanto pela jornada quanto pelo fechamento do mês.
+  Future<void> _scheduleOneShot(int id, DateTime at, String body) async {
     await _plugin.zonedSchedule(
       id: id,
       title: 'OktaPonto',
-      body: occurrence.reminder.message,
+      body: body,
       scheduledDate: tz.TZDateTime(
         tz.local,
         at.year,

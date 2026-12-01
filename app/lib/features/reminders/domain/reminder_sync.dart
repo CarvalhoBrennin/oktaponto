@@ -2,9 +2,10 @@ import '../../punch/domain/models.dart';
 import '../../schedule/domain/schedule_reminders.dart';
 import '../../schedule/domain/work_schedule.dart';
 import '../data/local_notification_service.dart';
+import 'month_close_reminders.dart';
 import 'reminder.dart';
 
-/// Reagenda os avisos da lista manual e os da jornada para os próximos dias.
+/// Reagenda os avisos da lista manual, os da jornada e os de fechamento do mês.
 ///
 /// Existe um único ponto de entrada porque os dois conjuntos compartilham o
 /// agendador do sistema; recalcular só metade apagaria a outra. [now] define
@@ -21,6 +22,9 @@ Future<void> syncRecurringReminders({
   await notifications.rescheduleAll(
     manualReminders,
     scheduleOccurrences: occurrences,
+    // O fechamento do mês não depende da jornada: mesmo sem escala configurada
+    // o usuário precisa ser lembrado de gerar o timesheet.
+    monthCloseOccurrences: upcomingMonthCloseReminders(now: now),
   );
 }
 
