@@ -12,6 +12,7 @@
 - [ ] excluir punch e reconstruir por correção manual
 - [ ] navegar mês anterior
 - [ ] preencher dias úteis vazios em lote, ajustar jornada/intervalo e editar uma batida no Histórico
+- [ ] marcar um dia como folga no editor e outro pela lista do Fechamento; confirmar que o preenchimento automático ignora ambos e que o XLSX não os inclui
 - [ ] validar mês vazio e dia incompleto
 - [ ] confirmar bloqueio de fechamento/exportação inválida
 - [ ] atividade padrão e override diário
@@ -26,3 +27,5 @@
 - [ ] validar text scaling e labels de acessibilidade
 - [ ] reiniciar aparelho/simulador e verificar persistência
 - [ ] validar lembretes após reboot/update no Android
+- [ ] confirmar os dois avisos da última sexta (quinta e sexta, às 09:00) e que o ícone pequeno da notificação é uma silhueta branca, não um quadrado
+- [ ] verificar launcher e adaptive icon no Android (borda/máscara sem cortar a marca)

@@ -52,6 +52,14 @@ O host de montagem não contém Flutter/Dart e o terminal não possui conectivid
 
 O `app/tool/release_gate.sh` falha explicitamente se lockfile, goldens ou device E2E estiverem ausentes. Nada disso é silenciosamente tratado como aprovado.
 
+## Alterações de 2026-12-01
+
+- **Folga explícita:** o editor de dia agora tem o interruptor "Marcar como folga" e o Fechamento tem um atalho por dia na lista "Dias úteis sem batidas". Folga continua persistida como `include_in_timesheet = 0` — o mesmo mecanismo que o preenchimento automático e o exportador já respeitavam — e passa a aparecer como "Folga" no histórico e no fechamento. Nenhuma nova coluna foi criada e o contrato XLSX permanece intacto.
+- **Lembrete da última sexta:** dois avisos por mês (quinta e sexta, às 09:00), agendados como ocorrências pontuais para os próximos três meses e recalculados a cada abertura/retorno do app. Não depende da jornada configurada.
+- **Ícone Android:** nova arte regenerável por `python app/tool/generate_icons.py`. O launcher/adaptive usam fundo azul-marinho com marca laranja; o ícone pequeno das notificações virou uma silhueta branca transparente instalada pelo bootstrap (`ic_stat_oktaponto`) para não aparecer como quadrado branco.
+
+Verificação registrada na etapa anterior: legado 142/142, `app/tool` 3/3, contrato XLSX Python, schema v1, `py_compile` dos scripts Python e `git diff --check`: **aprovados**. Nesta retomada, a cadência mensal foi ajustada para um aviso por dia (quinta e sexta às 09:00). Flutter/Dart não estão disponíveis neste host; `dart format`, `flutter analyze`, `flutter test` e o build do APK seguem como gates pendentes no CI.
+
 ## Decisões propositalmente não inventadas
 
 IDs definitivos do app, signing, publicação nas lojas, política de backup do SO, criptografia extra, histórico desktop → mobile e branding final continuam **não especificados**, conforme o plano original.

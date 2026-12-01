@@ -7,6 +7,7 @@ project-specific settings in source control while making bootstrap repeatable.
 from __future__ import annotations
 
 import re
+import shutil
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
@@ -46,6 +47,16 @@ if manifest.exists():
     if "ScheduledNotificationReceiver" not in text:
         text = text.replace("</application>", receiver + "    </application>")
     write(manifest, text)
+
+
+# flutter_launcher_icons only generates launcher/adaptive icons. The small
+# notification icon must be a white-on-transparent silhouette, otherwise
+# Android renders it as a solid white square.
+notification_icon = root / "assets/icon/oktaponto_notification_white.png"
+if notification_icon.exists() and manifest.exists():
+    drawable = root / "android/app/src/main/res/drawable-nodpi"
+    drawable.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(notification_icon, drawable / "ic_stat_oktaponto.png")
 
 
 gradle = root / "android/app/build.gradle.kts"

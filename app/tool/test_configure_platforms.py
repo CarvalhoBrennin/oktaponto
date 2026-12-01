@@ -27,6 +27,30 @@ class ConfigurePlatformsTest(unittest.TestCase):
             subprocess.run(command, check=True, cwd=app_root)
             return delegate_path.read_text(encoding="utf-8")
 
+    def test_installs_notification_small_icon(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            app_root = Path(temp_dir) / "app"
+            tool_dir = app_root / "tool"
+            manifest = app_root / "android" / "app" / "src" / "main" / "AndroidManifest.xml"
+            icon = app_root / "assets" / "icon" / "oktaponto_notification_white.png"
+            tool_dir.mkdir(parents=True)
+            manifest.parent.mkdir(parents=True)
+            icon.parent.mkdir(parents=True)
+            shutil.copy2(SCRIPT, tool_dir / SCRIPT.name)
+            manifest.write_text("<manifest><application/></manifest>", encoding="utf-8")
+            icon.write_bytes(b"png-bytes")
+
+            command = [sys.executable, str(tool_dir / SCRIPT.name)]
+            subprocess.run(command, check=True, cwd=app_root)
+            subprocess.run(command, check=True, cwd=app_root)
+
+            installed = (
+                app_root
+                / "android/app/src/main/res/drawable-nodpi/ic_stat_oktaponto.png"
+            )
+            self.assertTrue(installed.exists())
+            self.assertEqual(installed.read_bytes(), b"png-bytes")
+
     def test_configures_implicit_engine_app_delegate_idempotently(self) -> None:
         source = """import Flutter
 import UIKit

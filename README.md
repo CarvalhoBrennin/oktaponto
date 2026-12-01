@@ -24,7 +24,7 @@ cd app
 dart run build_runner build --delete-conflicting-outputs
 ```
 
-O bootstrap exige Flutter 3.47.2 por padrão, configura Android API 24/36 + Java 17/desugaring e iOS 15.
+O bootstrap exige Flutter 3.47.2 por padrão, configura Android API 24/36 + Java 17/desugaring e iOS 15. Ele também instala o ícone pequeno das notificações (`ic_stat_oktaponto`); os PNGs de launcher/adaptive/notification são regeneráveis com `python app/tool/generate_icons.py` (requer Pillow).
 
 ## Verificação
 
